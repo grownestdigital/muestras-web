@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkpixfort_core=self.webpackChunkpixfort_core||[]).push([[620],{1671(e,r,c){c.r(r)}}]);

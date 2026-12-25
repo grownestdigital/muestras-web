@@ -4,25 +4,153 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Muestras de páginas web — Barbería</title>
+<title>Catálogo de plantillas — GrowNest Digital</title>
 <style>
-  body { font-family: Georgia, 'Times New Roman', serif; background:#f5efe4; color:#2b2118; margin:0; padding:48px 20px; }
-  main { max-width:640px; margin:0 auto; }
-  h1 { font-size:28px; margin:0 0 8px; }
-  p.sub { color:#6b5b45; margin:0 0 32px; }
-  a.plan { display:block; background:#fffdf8; border:1px solid #d8cbb2; border-radius:10px; padding:20px 22px; margin:0 0 16px; text-decoration:none; color:inherit; }
-  a.plan:hover { border-color:#a98f5f; }
-  a.plan strong { display:block; font-size:20px; margin-bottom:4px; }
-  a.plan span { color:#6b5b45; font-size:15px; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; background:#0f1f16; color:#eef4ee; margin:0; padding:0 0 64px; }
+  header.top { padding:52px 20px 8px; text-align:center; }
+  header.top h1 { font-size:34px; margin:0 0 10px; letter-spacing:.2px; }
+  header.top h1 .g { color:#7bc47f; }
+  header.top p { color:#b9cdb9; margin:0 auto; max-width:640px; font-size:16px; line-height:1.55; }
+  main { max-width:1080px; margin:0 auto; padding:28px 20px 0; }
+  h2.sec { font-size:14px; text-transform:uppercase; letter-spacing:2px; color:#7bc47f; margin:34px 0 16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:22px; }
+  .card { background:#ffffff; color:#20301f; border-radius:14px; overflow:hidden; box-shadow:0 10px 28px rgba(0,0,0,.35); display:flex; flex-direction:column; }
+  .card a.shot { display:block; line-height:0; }
+  .card img { width:100%; height:200px; object-fit:cover; object-position:top center; display:block; background:#dfe7df; }
+  .card.featured img { height:300px; }
+  .card .body { padding:18px 20px 20px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .card h3 { margin:0; font-size:21px; }
+  .card p { margin:0; color:#5a6b57; font-size:14.5px; line-height:1.5; flex:1; }
+  .plans { display:flex; gap:8px; margin-top:10px; }
+  .plans a { flex:1; text-align:center; text-decoration:none; font-size:14px; font-weight:600; padding:10px 4px; border-radius:8px; border:1.5px solid #2e5b3a; color:#2e5b3a; transition:background .15s,color .15s; }
+  .plans a:hover { background:#2e5b3a; color:#fff; }
+  .plans a.pro { background:#2e5b3a; color:#fff; }
+  .plans a.pro:hover { background:#1d4028; }
+  .plans a.single { flex:1; }
+  .tag { display:inline-block; background:#e8f3e8; color:#2e5b3a; font-size:11.5px; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:4px 9px; border-radius:20px; align-self:flex-start; }
+  footer { text-align:center; color:#7e947e; font-size:13px; margin-top:48px; padding:0 20px; }
+  @media (max-width:560px){ .card img{height:170px} .card.featured img{height:210px} header.top h1{font-size:27px} }
 </style>
 </head>
 <body>
+<header class="top">
+  <h1>Catálogo de plantillas — <span class="g">GrowNest Digital</span></h1>
+  <p>Cada plantilla se puede entregar en tres versiones: <strong>Presencia</strong> (una página sencilla), <strong>Negocio</strong> (una página completa) y <strong>Pro</strong> (el sitio completo con varias páginas). Toca la imagen o un plan para verla.</p>
+</header>
 <main>
-  <h1>Muestras de páginas web</h1>
-  <p class="sub">Tres modelos de ejemplo para una barbería. Toca un plan para ver cómo quedaría:</p>
-  <a class="plan" href="demo-presencia-barberia/"><strong>Plan Presencia</strong><span>Una página sencilla: servicios, horarios, mapa y contacto.</span></a>
-  <a class="plan" href="demo-web-barberia/"><strong>Plan Negocio</strong><span>Galería, barberos, opiniones y reserva por WhatsApp.</span></a>
-  <a class="plan" href="demo-pro-barberia/"><strong>Plan Pro</strong><span>Varias páginas, blog y bilingüe español / inglés.</span></a>
+
+  <h2 class="sec">Ejemplo destacado</h2>
+  <div class="card featured">
+    <a class="shot" href="demo-pro-barberia/"><img src="demo-pro-barberia/assets/img-64e630ac.jpg" alt="Vista previa de la plantilla de barbería"></a>
+    <div class="body">
+      <span class="tag">Ejemplo adaptado</span>
+      <h3>Corte Fino Barbería</h3>
+      <p>Una barbería de ejemplo ya adaptada con datos de negocio: servicios, barberos, galería y reserva. Así se ven los tres planes con un negocio real.</p>
+      <div class="plans">
+        <a href="demo-presencia-barberia/">Presencia</a>
+        <a href="demo-web-barberia/">Negocio</a>
+        <a class="pro" href="demo-pro-barberia/">Pro</a>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec">Plantillas por rubro</h2>
+  <div class="grid">
+
+    <div class="card">
+      <a class="shot" href="plantillas/restaurant/"><img src="https://essentials.pixfort.com/restaurant/wp-content/uploads/sites/17/2020/06/intro-bg.jpg" alt="Vista previa de la plantilla de restaurante"></a>
+      <div class="body">
+        <h3>Restaurante</h3>
+        <p>Para restaurantes y comida a domicilio: menú, promociones, preguntas frecuentes y contacto con horarios.</p>
+        <div class="plans">
+          <a href="plantillas/restaurant/presencia/">Presencia</a>
+          <a href="plantillas/restaurant/negocio/">Negocio</a>
+          <a class="pro" href="plantillas/restaurant/">Pro</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <a class="shot" href="plantillas/beauty/"><img src="https://essentials.pixfort.com/beauty/wp-content/uploads/sites/30/2020/06/beauty-slider-image-1-1.jpg" alt="Vista previa de la plantilla de belleza"></a>
+      <div class="body">
+        <h3>Belleza y estética</h3>
+        <p>Para salones de belleza y spas: servicios, marcas, tutoriales y contacto con horarios.</p>
+        <div class="plans">
+          <a href="plantillas/beauty/presencia/">Presencia</a>
+          <a href="plantillas/beauty/negocio/">Negocio</a>
+          <a class="pro" href="plantillas/beauty/">Pro</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <a class="shot" href="plantillas/construction/"><img src="https://essentials.pixfort.com/construction/wp-content/uploads/sites/20/2020/06/slider-image-3.jpg" alt="Vista previa de la plantilla de construcción"></a>
+      <div class="body">
+        <h3>Construcción</h3>
+        <p>Para constructoras y contratistas: servicios, portafolio de trabajos y reserva de citas.</p>
+        <div class="plans">
+          <a href="plantillas/construction/presencia/">Presencia</a>
+          <a href="plantillas/construction/negocio/">Negocio</a>
+          <a class="pro" href="plantillas/construction/">Pro</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <a class="shot" href="plantillas/ai-agency-elementor/"><img src="https://essentials.pixfort.com/ai-agency-elementor/wp-content/uploads/sites/65/2026/03/ht-image-4.webp" alt="Vista previa de la plantilla de agencia de IA"></a>
+      <div class="body">
+        <h3>Agencia de IA</h3>
+        <p>Para agencias de tecnología e inteligencia artificial: servicios, casos de éxito y testimonios.</p>
+        <div class="plans">
+          <a href="plantillas/ai-agency-elementor/presencia/">Presencia</a>
+          <a href="plantillas/ai-agency-elementor/negocio/">Negocio</a>
+          <a class="pro" href="plantillas/ai-agency-elementor/">Pro</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <a class="shot" href="plantillas/agency/"><img src="https://essentials.pixfort.com/agency/wp-content/uploads/sites/29/2020/06/agency-intro.jpg" alt="Vista previa de la plantilla de agencia digital"></a>
+      <div class="body">
+        <h3>Agencia digital</h3>
+        <p>Para agencias creativas y de marketing: servicios, trabajos recientes, equipo y testimonios.</p>
+        <div class="plans">
+          <a href="plantillas/agency/presencia/">Presencia</a>
+          <a href="plantillas/agency/negocio/">Negocio</a>
+          <a class="pro" href="plantillas/agency/">Pro</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <a class="shot" href="plantillas/app/"><img src="https://essentials.pixfort.com/app/wp-content/uploads/sites/28/2020/06/iphones-1.png" alt="Vista previa de la plantilla de app móvil"></a>
+      <div class="body">
+        <h3>App móvil</h3>
+        <p>Para presentar una aplicación o producto digital: funciones, capturas de pantalla y precios.</p>
+        <div class="plans">
+          <a href="plantillas/app/presencia/">Presencia</a>
+          <a href="plantillas/app/negocio/">Negocio</a>
+          <a class="pro" href="plantillas/app/">Pro</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <h2 class="sec">La agencia</h2>
+  <div class="card featured">
+    <a class="shot" href="grownest/"><img src="grownest/assets-grownest/hero-dueno.webp" alt="Vista previa de la web de GrowNest Digital"></a>
+    <div class="body">
+      <h3>GrowNest Digital</h3>
+      <p>La web de la agencia: planes, servicios y contacto, con el mismo estilo que se ofrece a los clientes.</p>
+      <div class="plans">
+        <a class="pro single" href="grownest/">Ver la web</a>
+      </div>
+    </div>
+  </div>
+
 </main>
+<footer>Catálogo personal de GrowNest Digital · Muestras sin datos reales de clientes</footer>
 </body>
 </html>

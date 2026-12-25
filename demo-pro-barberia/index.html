@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Corte Fino Barbería — Indianapolis | Cortes, fades, barba y blog</title>
+    <meta name="description" content="Corte Fino Barbería en Indianapolis: cortes clásicos, fades, barba a navaja y cortes para niños. Reserva por WhatsApp. Barbershop in Indianapolis — book on WhatsApp." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Barlow+Condensed:wght@500;600&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root{
+        --bg:#0c120e;
+        --bg-2:#111a14;
+        --bg-3:#182219;
+        --panel:rgba(240,231,211,.045);
+        --panel-line:rgba(240,231,211,.14);
+        --ink:#f0e7d3;
+        --ink-soft:rgba(240,231,211,.72);
+        --ink-faint:rgba(240,231,211,.48);
+        --gold:#d9a441;
+        --gold-2:#b9822e;
+        --gold-ink:#1a1408;
+        --green:#7fae7a;
+        --red:#e0684f;
+        --head-bg:rgba(12,18,14,.78);
+        --shadow:0 24px 60px rgba(0,0,0,.45);
+        --serif:"Cormorant Garamond",Georgia,serif;
+        --cond:"Barlow Condensed","Arial Narrow",sans-serif;
+        --sans:"Barlow",system-ui,sans-serif;
+        --head-h:118px;
+      }
+      @media (prefers-color-scheme: light){
+        :root{
+          --bg:#f3eddc;
+          --bg-2:#ece3cb;
+          --bg-3:#e3d7b8;
+          --panel:rgba(20,32,24,.05);
+          --panel-line:rgba(20,32,24,.16);
+          --ink:#16241a;
+          --ink-soft:rgba(22,36,26,.78);
+          --ink-faint:rgba(22,36,26,.52);
+          --gold:#a8741c;
+          --gold-2:#8f6214;
+          --gold-ink:#fff8ea;
+          --head-bg:rgba(243,237,220,.82);
+          --shadow:0 24px 50px rgba(60,48,16,.18);
+        }
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:var(--sans); font-size:17px; line-height:1.55;
+        -webkit-font-smoothing:antialiased; overflow-x:hidden;
+      }
+      img{ display:block; max-width:100%; }
+      a{ color:inherit; }
+      ::selection{ background:var(--gold); color:var(--gold-ink); }
+
+      /* ---------- Barra fija de cristal ---------- */
+      .site-head{
+        position:fixed; inset:0 0 auto 0; z-index:60;
+        background:var(--head-bg);
+        -webkit-backdrop-filter:blur(14px) saturate(1.3);
+        backdrop-filter:blur(14px) saturate(1.3);
+        border-bottom:1px solid transparent;
+        transition:border-color .35s ease, box-shadow .35s ease;
+      }
+      .site-head.scrolled{ border-bottom-color:var(--panel-line); box-shadow:0 12px 34px rgba(0,0,0,.28); }
+      .util{
+        display:flex; align-items:center; gap:1.1rem;
+        max-width:1280px; margin:0 auto; padding:.42rem 1.25rem;
+        font-family:var(--cond); font-size:.86rem; letter-spacing:.14em; text-transform:uppercase;
+        color:var(--ink-soft); border-bottom:1px solid var(--panel-line);
+        overflow:hidden; white-space:nowrap;
+      }
+      .util .dot-sep{ color:var(--gold); }
+      .util .spacer{ flex:1; }
+      .util a{ text-decoration:none; }
+      .util a:hover{ color:var(--gold); }
+      .status{ display:inline-flex; align-items:center; gap:.45rem; font-weight:600; }
+      .status i{ width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 0 rgba(127,174,122,.5); animation:pulse 2.4s infinite; }
+      .status.closed i{ background:var(--red); animation:none; box-shadow:none; }
+      @keyframes pulse{ 0%{ box-shadow:0 0 0 0 rgba(127,174,122,.45);} 70%{ box-shadow:0 0 0 8px rgba(127,174,122,0);} 100%{ box-shadow:0 0 0 0 rgba(127,174,122,0);} }
+      .bar{
+        display:flex; align-items:center; gap:1.4rem;
+        max-width:1280px; margin:0 auto; padding:.65rem 1.25rem;
+      }
+      .brand{ display:flex; align-items:center; gap:.8rem; text-decoration:none; flex:none; }
+      .brand .mark{
+        width:46px; height:46px; border-radius:50%; flex:none;
+        border:1.5px solid var(--gold); color:var(--gold);
+        display:grid; place-items:center;
+      }
+      .brand .mark svg{ width:24px; height:24px; }
+      .brand .name{ font-family:var(--serif); font-weight:700; font-size:1.55rem; line-height:.95; letter-spacing:.01em; }
+      .brand .name em{ display:block; font-family:var(--cond); font-style:normal; font-weight:500; font-size:.72rem; letter-spacing:.42em; text-transform:uppercase; color:var(--gold); margin-top:.28rem; }
+      nav.main{ display:flex; gap:1.6rem; margin-left:auto; }
+      nav.main a{
+        font-family:var(--cond); font-size:1.02rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase;
+        text-decoration:none; color:var(--ink-soft); padding:.4rem 0; position:relative;
+      }
+      nav.main a::after{ content:""; position:absolute; left:0; right:100%; bottom:0; height:2px; background:var(--gold); border-radius:2px; transition:right .3s ease; }
+      nav.main a:hover{ color:var(--ink); }
+      nav.main a:hover::after{ right:0; }
+      .head-actions{ display:flex; align-items:center; gap:.6rem; margin-left:1.4rem; }
+      .lang-toggle{
+        display:flex; border:1.5px solid var(--panel-line); border-radius:999px; overflow:hidden; flex:none;
+      }
+      .lang-toggle button{
+        border:0; background:transparent; color:var(--ink-soft); cursor:pointer;
+        font-family:var(--cond); font-weight:600; font-size:.92rem; letter-spacing:.12em;
+        padding:.3rem .8rem; min-height:2.25rem; transition:background .25s, color .25s;
+      }
+      .lang-toggle button.on{ background:var(--gold); color:var(--gold-ink); }
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:.55rem;
+        border-radius:999px; border:1.5px solid transparent; cursor:pointer;
+        font-family:var(--sans); font-weight:600; font-size:1rem; text-decoration:none;
+        padding:.72rem 1.6rem; min-height:3rem; transition:transform .25s ease, background .25s, color .25s, border-color .25s;
+        white-space:nowrap;
+      }
+      .btn:active{ transform:scale(.97); }
+      .btn-gold{ background:var(--gold); color:var(--gold-ink); }
+      .btn-gold:hover{ background:var(--gold-2); color:#fff8ea; }
+      .btn-ghost{ border-color:var(--panel-line); color:var(--ink); background:rgba(127,140,120,.06); }
+      .btn-ghost:hover{ border-color:var(--gold); color:var(--gold); }
+      .btn-sm{ padding:.5rem 1.15rem; min-height:2.6rem; font-size:.95rem; }
+      .burger{
+        display:none; width:46px; height:46px; border-radius:50%; flex:none;
+        border:1.5px solid var(--panel-line); background:transparent; color:var(--ink); cursor:pointer;
+        place-items:center;
+      }
+      .burger svg{ width:22px; height:22px; }
+      .mobile-menu{
+        display:none; flex-direction:column; gap:.2rem;
+        padding:.6rem 1.25rem 1.1rem; border-top:1px solid var(--panel-line);
+      }
+      .mobile-menu.open{ display:flex; }
+      .mobile-menu a{
+        font-family:var(--cond); font-size:1.25rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase;
+        text-decoration:none; padding:.65rem .2rem; border-bottom:1px dashed var(--panel-line); color:var(--ink);
+      }
+      .mobile-menu a:last-child{ border-bottom:0; }
+
+      main{ padding-top:var(--head-h); }
+      section{ scroll-margin-top:calc(var(--head-h) + 14px); }
+      .wrap{ max-width:1280px; margin:0 auto; padding:0 1.25rem; }
+
+      /* ---------- Hero ---------- */
+      .hero{ position:relative; min-height:min(92vh,860px); display:flex; align-items:flex-end; overflow:hidden; margin-top:calc(var(--head-h) * -1); padding-top:var(--head-h); }
+      .hero-media{ position:absolute; inset:-8% 0 0 0; z-index:0; }
+      .hero-media img{ width:100%; height:100%; object-fit:cover; object-position:center 38%; will-change:transform; }
+      .hero-shade{ position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(8,12,9,.62) 0%, rgba(8,12,9,.18) 34%, rgba(8,12,9,.55) 68%, rgba(8,12,9,.93) 100%); }
+      .hero-inner{ position:relative; z-index:2; width:100%; max-width:1280px; margin:0 auto; padding:4.5rem 1.25rem 3.2rem; color:#f0e7d3; }
+      .hero-kicker{ display:flex; align-items:center; gap:.9rem; font-family:var(--cond); letter-spacing:.34em; text-transform:uppercase; font-size:.95rem; color:#e9c883; }
+      .hero-kicker::before{ content:""; width:52px; height:1px; background:#d9a441; }
+      .hero h1{
+        font-family:var(--serif); font-weight:600; line-height:.94;
+        font-size:clamp(3.4rem, 9.5vw, 7.6rem); margin:.7rem 0 0; max-width:12ch;
+        text-wrap:balance;
+      }
+      .hero h1 em{ font-style:italic; color:#e9c883; }
+      .hero p.lede{ max-width:52ch; font-size:1.14rem; color:rgba(240,231,211,.85); margin:1.3rem 0 0; }
+      .hero-cta{ display:flex; flex-wrap:wrap; gap:.8rem; margin-top:2rem; }
+      .hero .btn-ghost{ border-color:rgba(240,231,211,.4); color:#f0e7d3; background:rgba(12,18,14,.25); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+      .hero .btn-ghost:hover{ border-color:#d9a441; color:#e9c883; }
+      .hero-meta{
+        display:flex; flex-wrap:wrap; gap:0; margin-top:3rem;
+        border-top:1px solid rgba(240,231,211,.22);
+      }
+      .hero-meta div{ padding:1rem 2.2rem 0 0; margin-right:2.2rem; }
+      .hero-meta b{ display:block; font-family:var(--serif); font-size:2rem; font-weight:700; line-height:1; color:#fff; }
+      .hero-meta span{ font-family:var(--cond); letter-spacing:.22em; text-transform:uppercase; font-size:.8rem; color:rgba(240,231,211,.65); }
+      .hero-chip{
+        display:inline-flex; align-items:center; gap:.5rem; margin-top:1.6rem;
+        background:rgba(12,18,14,.5); border:1px solid rgba(240,231,211,.25); border-radius:999px;
+        padding:.45rem 1rem; font-size:.95rem; color:#f0e7d3;
+        -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+      }
+      .hero-chip i{ width:8px; height:8px; border-radius:50%; background:#7fae7a; }
+      .hero-chip.closed i{ background:#e0684f; }
+
+      /* ---------- Marquesina ---------- */
+      .ticker{ background:var(--gold); color:var(--gold-ink); overflow:hidden; padding:.62rem 0; transform:rotate(-.6deg) scale(1.02); margin:1.6rem 0 -.4rem; }
+      .ticker-track{ display:flex; gap:0; width:max-content; animation:tick 30s linear infinite; }
+      .ticker span{ font-family:var(--cond); font-weight:600; letter-spacing:.3em; text-transform:uppercase; font-size:1rem; padding:0 1.4rem; white-space:nowrap; }
+      .ticker b{ font-weight:400; opacity:.55; }
+      @keyframes tick{ to{ transform:translateX(-50%);} }
+
+      /* ---------- Secciones ---------- */
+      .sec{ padding:5.2rem 0 4.6rem; }
+      .sec-head{ display:flex; align-items:flex-end; gap:2rem; margin-bottom:2.6rem; }
+      .sec-head .no{ font-family:var(--serif); font-style:italic; font-size:1.3rem; color:var(--gold); padding-bottom:.55rem; }
+      .sec-head h2{ font-family:var(--serif); font-weight:600; font-size:clamp(2.3rem,5vw,3.6rem); line-height:1.02; margin:0; }
+      .sec-head h2 em{ font-style:italic; color:var(--gold); }
+      .sec-head p{ margin:0 0 .4rem auto; max-width:38ch; color:var(--ink-soft); }
+      .rule{ height:1px; background:var(--panel-line); border:0; margin:0; }
+
+      /* Servicios: filas editoriales */
+      .svc-list{ border-top:1px solid var(--panel-line); }
+      .svc{
+        display:grid; grid-template-columns:64px 1fr auto auto; align-items:center; gap:1.4rem;
+        width:100%; text-align:left; background:transparent; border:0; border-bottom:1px solid var(--panel-line);
+        padding:1.35rem .4rem; cursor:pointer; color:var(--ink); font-family:var(--sans);
+        transition:background .3s ease, padding-left .3s ease;
+      }
+      .svc:hover{ background:var(--panel); padding-left:1rem; }
+      .svc .idx{ font-family:var(--serif); font-style:italic; font-size:1.15rem; color:var(--gold); }
+      .svc h3{ font-family:var(--serif); font-weight:600; font-size:clamp(1.55rem,3.4vw,2.2rem); margin:0; line-height:1.05; }
+      .svc p{ margin:.25rem 0 0; color:var(--ink-soft); font-size:.98rem; max-width:56ch; }
+      .svc .price{ text-align:right; }
+      .svc .price b{ font-family:var(--serif); font-size:1.7rem; font-weight:700; display:block; line-height:1; }
+      .svc .price span{ font-family:var(--cond); letter-spacing:.16em; text-transform:uppercase; font-size:.8rem; color:var(--ink-faint); }
+      .svc .go{
+        width:48px; height:48px; border-radius:50%; border:1.5px solid var(--panel-line);
+        display:grid; place-items:center; color:var(--gold); transition:background .3s, transform .3s; flex:none;
+      }
+      .svc:hover .go{ background:var(--gold); color:var(--gold-ink); transform:rotate(-38deg); }
+      .svc .go svg{ width:20px; height:20px; }
+
+      /* Barberos */
+      .crew{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; }
+      .barber{ position:relative; border-radius:26px; overflow:hidden; min-height:480px; display:flex; align-items:flex-end; isolation:isolate; }
+      .barber img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1; transition:transform .8s cubic-bezier(.2,.7,.2,1); }
+      .barber:hover img{ transform:scale(1.05); }
+      .barber::after{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(8,12,9,0) 42%, rgba(8,12,9,.88) 100%); }
+      .barber .info{ padding:1.5rem; color:#f0e7d3; width:100%; }
+      .barber .role{ font-family:var(--cond); letter-spacing:.26em; text-transform:uppercase; font-size:.82rem; color:#e9c883; }
+      .barber h3{ font-family:var(--serif); font-size:2rem; font-weight:700; margin:.25rem 0 .3rem; line-height:1; }
+      .barber p{ margin:0 0 1rem; color:rgba(240,231,211,.82); font-size:.97rem; }
+      .barber .btn{ background:rgba(12,18,14,.45); border-color:rgba(240,231,211,.35); color:#f0e7d3; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+      .barber .btn:hover{ background:var(--gold); color:var(--gold-ink); border-color:var(--gold); }
+
+      /* Galería carrusel */
+      .gal-shell{ position:relative; }
+      .gal{ overflow:hidden; border-radius:26px; }
+      .gal-track{ display:flex; transition:transform .65s cubic-bezier(.25,.8,.25,1); }
+      .gal figure{ margin:0; flex:0 0 100%; position:relative; }
+      .gal img{ width:100%; height:min(62vh,540px); object-fit:cover; }
+      .gal figcaption{
+        position:absolute; left:1.1rem; bottom:1.1rem; color:#f0e7d3;
+        background:rgba(10,14,11,.55); border:1px solid rgba(240,231,211,.22);
+        -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+        border-radius:999px; padding:.45rem 1.05rem; font-size:.95rem;
+      }
+      .gal figcaption b{ color:#e9c883; font-family:var(--cond); letter-spacing:.14em; text-transform:uppercase; font-size:.8rem; margin-right:.5rem; }
+      .gal-nav{ display:flex; align-items:center; gap:.7rem; margin-top:1.1rem; }
+      .gal-btn{
+        width:50px; height:50px; border-radius:50%; border:1.5px solid var(--panel-line);
+        background:transparent; color:var(--ink); cursor:pointer; display:grid; place-items:center;
+        transition:background .25s, color .25s;
+      }
+      .gal-btn:hover{ background:var(--gold); color:var(--gold-ink); border-color:var(--gold); }
+      .gal-btn svg{ width:20px; height:20px; }
+      .gal-dots{ display:flex; gap:.45rem; margin-left:.4rem; }
+      .gal-dots button{ width:9px; height:9px; min-height:9px; border-radius:50%; border:0; background:var(--panel-line); cursor:pointer; padding:0; transition:background .25s, transform .25s; }
+      .gal-dots button.on{ background:var(--gold); transform:scale(1.35); }
+      .gal-count{ margin-left:auto; font-family:var(--serif); font-style:italic; font-size:1.1rem; color:var(--ink-faint); }
+
+      /* Opiniones */
+      .rev-shell{ position:relative; max-width:820px; }
+      .rev-viewport{ overflow:hidden; }
+      .rev-track{ display:flex; transition:transform .6s cubic-bezier(.25,.8,.25,1); }
+      .rev{ flex:0 0 100%; padding:.4rem .2rem; }
+      .rev .stars{ color:var(--gold); letter-spacing:.35em; font-size:1.05rem; }
+      .rev blockquote{ font-family:var(--serif); font-size:clamp(1.5rem,3.4vw,2.15rem); font-weight:500; line-height:1.25; margin:.9rem 0 1.1rem; }
+      .rev blockquote em{ font-style:italic; color:var(--gold); }
+      .rev .who{ display:flex; align-items:center; gap:.8rem; }
+      .rev .who .ava{ width:46px; height:46px; border-radius:50%; background:var(--gold); color:var(--gold-ink); display:grid; place-items:center; font-family:var(--serif); font-weight:700; font-size:1.2rem; }
+      .rev .who b{ display:block; line-height:1.15; }
+      .rev .who span{ color:var(--ink-faint); font-size:.9rem; }
+      .rev-nav{ display:flex; gap:.6rem; margin-top:1.6rem; }
+
+      /* Blog */
+      .posts{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; }
+      .post{
+        text-align:left; border:1px solid var(--panel-line); background:var(--panel); border-radius:26px;
+        overflow:hidden; cursor:pointer; padding:0; color:var(--ink); font-family:var(--sans);
+        transition:transform .35s ease, border-color .35s ease; display:flex; flex-direction:column;
+      }
+      .post:hover{ transform:translateY(-6px); border-color:var(--gold); }
+      .post .ph{ height:200px; overflow:hidden; }
+      .post .ph img{ width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.2,.7,.2,1); }
+      .post:hover .ph img{ transform:scale(1.06); }
+      .post .body{ padding:1.3rem 1.4rem 1.5rem; display:flex; flex-direction:column; gap:.55rem; flex:1; }
+      .post .meta{ font-family:var(--cond); letter-spacing:.2em; text-transform:uppercase; font-size:.8rem; color:var(--gold); }
+      .post h3{ font-family:var(--serif); font-size:1.55rem; font-weight:600; line-height:1.12; margin:0; }
+      .post p{ margin:0; color:var(--ink-soft); font-size:.97rem; }
+      .post .read{ margin-top:auto; padding-top:.6rem; font-weight:600; color:var(--gold); display:inline-flex; gap:.45rem; align-items:center; }
+      .post .read svg{ width:17px; height:17px; }
+
+      /* Visítanos */
+      .visit{ display:grid; grid-template-columns:1fr 1.15fr; gap:1.4rem; align-items:stretch; }
+      .hours-card{ border:1px solid var(--panel-line); border-radius:26px; padding:1.8rem; background:var(--panel); }
+      .hours-card h3{ font-family:var(--serif); font-size:1.8rem; margin:0 0 1rem; font-weight:600; }
+      .hrow{ display:flex; justify-content:space-between; gap:1rem; padding:.62rem .2rem; border-bottom:1px dashed var(--panel-line); font-size:1rem; }
+      .hrow:last-of-type{ border-bottom:0; }
+      .hrow.today{ color:var(--gold); font-weight:700; }
+      .hrow .tag{ font-family:var(--cond); font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; border:1px solid var(--gold); border-radius:999px; padding:.08rem .55rem; margin-left:.5rem; vertical-align:2px; }
+      .addr{ margin-top:1.3rem; color:var(--ink-soft); }
+      .addr b{ color:var(--ink); }
+      .visit-actions{ display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.3rem; }
+      .map-frame{ border-radius:26px; overflow:hidden; border:1px solid var(--panel-line); min-height:340px; }
+      .map-frame iframe{ width:100%; height:100%; min-height:340px; border:0; display:block; filter:saturate(.85); }
+
+      /* Reserva */
+      .book-sec{ background:var(--bg-2); border-top:1px solid var(--panel-line); border-bottom:1px solid var(--panel-line); }
+      .book-grid{ display:grid; grid-template-columns:1fr 1fr; gap:2.6rem; }
+      .book-step{ margin-bottom:1.9rem; }
+      .book-step .lbl{ display:flex; align-items:center; gap:.7rem; font-family:var(--cond); letter-spacing:.22em; text-transform:uppercase; font-size:.92rem; color:var(--ink-soft); margin-bottom:.8rem; }
+      .book-step .lbl b{ width:28px; height:28px; border-radius:50%; background:var(--gold); color:var(--gold-ink); display:grid; place-items:center; font-family:var(--serif); font-size:1rem; letter-spacing:0; }
+      .chips{ display:flex; flex-wrap:wrap; gap:.55rem; }
+      .chip{
+        border:1.5px solid var(--panel-line); background:transparent; color:var(--ink);
+        border-radius:999px; padding:.55rem 1.1rem; cursor:pointer; font-family:var(--sans);
+        font-size:.98rem; font-weight:500; min-height:2.9rem; transition:all .22s ease;
+      }
+      .chip small{ color:var(--ink-faint); font-weight:400; margin-left:.35rem; }
+      .chip:hover{ border-color:var(--gold); }
+      .chip.on{ background:var(--gold); border-color:var(--gold); color:var(--gold-ink); font-weight:700; }
+      .chip.on small{ color:rgba(26,20,8,.65); }
+      .chip:disabled{ opacity:.32; cursor:not-allowed; }
+      input[type="date"], input[type="text"]{
+        background:var(--panel); border:1.5px solid var(--panel-line); color:var(--ink);
+        border-radius:999px; padding:.7rem 1.2rem; font-family:var(--sans); font-size:1rem; width:100%;
+        color-scheme:light dark;
+      }
+      input[type="date"]:focus, input[type="text"]:focus{ outline:2px solid var(--gold); outline-offset:1px; }
+      .summary{
+        border:1px solid var(--panel-line); border-radius:26px; padding:1.8rem; background:var(--panel);
+        position:sticky; top:calc(var(--head-h) + 16px);
+      }
+      .summary h3{ font-family:var(--serif); font-size:1.9rem; font-weight:600; margin:0 0 1.1rem; }
+      .sum-row{ display:flex; justify-content:space-between; gap:1rem; padding:.55rem 0; border-bottom:1px dashed var(--panel-line); }
+      .sum-row span{ color:var(--ink-faint); font-family:var(--cond); letter-spacing:.16em; text-transform:uppercase; font-size:.85rem; padding-top:.2rem; }
+      .sum-row b{ text-align:right; font-weight:600; }
+      .sum-total{ display:flex; justify-content:space-between; align-items:baseline; padding:1rem 0 .4rem; }
+      .sum-total span{ font-family:var(--cond); letter-spacing:.18em; text-transform:uppercase; }
+      .sum-total b{ font-family:var(--serif); font-size:2.2rem; color:var(--gold); }
+      .summary .btn{ width:100%; margin-top:1rem; }
+      .summary .hint{ color:var(--ink-faint); font-size:.9rem; text-align:center; margin:.8rem 0 0; }
+      .book-err{ color:var(--red); font-weight:600; min-height:1.4em; margin:.6rem 0 0; font-size:.95rem; }
+
+      /* Páginas independientes: cada una es una vista completa con su propia ruta */
+      .view[hidden]{ display:none !important; }
+      .subpage{ padding-top:var(--head-h); min-height:100vh; }
+      .page-top{
+        display:flex; align-items:center; gap:1rem;
+        max-width:1280px; margin:0 auto;
+        padding:1.15rem 1.25rem .95rem;
+      }
+      .rel-list{ border-top:1px solid var(--panel-line); margin-top:.4rem; }
+      .rel-item{
+        display:flex; justify-content:space-between; align-items:center; gap:1rem;
+        padding:1rem .3rem; border-bottom:1px solid var(--panel-line); text-decoration:none;
+        transition:padding-left .3s ease, color .3s ease;
+      }
+      .rel-item:hover{ color:var(--gold); padding-left:.8rem; }
+      .rel-item b{ font-family:var(--serif); font-size:1.3rem; font-weight:600; }
+      .rel-item span{ color:var(--ink-faint); font-family:var(--cond); letter-spacing:.14em; text-transform:uppercase; font-size:.85rem; text-align:right; }
+      .back-btn{
+        display:inline-flex; align-items:center; gap:.5rem; border:1.5px solid var(--panel-line);
+        background:transparent; color:var(--ink); border-radius:999px; padding:.55rem 1.2rem;
+        font-family:var(--sans); font-weight:600; cursor:pointer; min-height:2.8rem; text-decoration:none;
+      }
+      .back-btn:hover{ border-color:var(--gold); color:var(--gold); }
+      .back-btn svg{ width:18px; height:18px; }
+      .page-top .crumb{ font-family:var(--cond); letter-spacing:.24em; text-transform:uppercase; font-size:.88rem; color:var(--ink-faint); }
+      .page-hero{ position:relative; height:min(52vh,470px); overflow:hidden; }
+      .ticker-clip{ overflow:hidden; }
+      .page-hero img{ width:100%; height:100%; object-fit:cover; }
+      .page-hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,12,9,.25), rgba(8,12,9,.78)); }
+      .page-hero .cap{ position:absolute; left:0; right:0; bottom:0; z-index:2; max-width:880px; margin:0 auto; padding:2rem 1.25rem; color:#f0e7d3; }
+      .page-hero .cap .meta{ font-family:var(--cond); letter-spacing:.24em; text-transform:uppercase; font-size:.9rem; color:#e9c883; }
+      .page-hero .cap h2{ font-family:var(--serif); font-weight:600; font-size:clamp(2.4rem,6vw,4.2rem); line-height:1; margin:.5rem 0 0; }
+      .page-body{ max-width:880px; margin:0 auto; padding:2.6rem 1.25rem 4.5rem; }
+      .page-body p{ font-size:1.1rem; color:var(--ink-soft); margin:0 0 1.3rem; }
+      .page-body p:first-of-type{ font-size:1.22rem; color:var(--ink); }
+      .page-body h4{ font-family:var(--serif); font-size:1.6rem; font-weight:600; margin:2rem 0 .8rem; }
+      .incl{ list-style:none; margin:0 0 1.6rem; padding:0; }
+      .incl li{ display:flex; gap:.7rem; padding:.5rem 0; border-bottom:1px dashed var(--panel-line); }
+      .incl li svg{ width:19px; height:19px; color:var(--gold); flex:none; margin-top:.25rem; }
+      .fact-strip{ display:flex; flex-wrap:wrap; gap:.7rem; margin:0 0 2rem; }
+      .fact{ border:1px solid var(--panel-line); border-radius:999px; padding:.5rem 1.1rem; font-size:.97rem; }
+      .fact b{ color:var(--gold); font-family:var(--serif); font-size:1.15rem; margin-right:.35rem; }
+      .page-cta{ display:flex; flex-wrap:wrap; gap:.8rem; margin-top:2.2rem; }
+
+      /* Índices: páginas propias de Servicios y Blog */
+      .teaser-actions{ display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.8rem; }
+      .page-index-head{ padding-top:.6rem; padding-bottom:.4rem; }
+      .page-index-head h2{ font-family:var(--serif); font-weight:600; font-size:clamp(2.4rem,6vw,4rem); line-height:1; margin:0; }
+      .page-index-head h2 em{ font-style:italic; color:var(--gold); }
+      .page-index-head p{ color:var(--ink-soft); max-width:58ch; font-size:1.08rem; margin:1rem 0 0; }
+      .page-index-body{ padding-bottom:4.5rem; }
+      .page-index-body .posts{ margin-top:2rem; }
+      .page-index-body .svc-list{ margin-top:2rem; }
+
+      /* Footer */
+      footer{ border-top:1px solid var(--panel-line); padding:3.4rem 0 2.2rem; background:var(--bg-2); }
+      .foot-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:2.4rem; }
+      footer h4{ font-family:var(--cond); letter-spacing:.24em; text-transform:uppercase; font-size:.92rem; color:var(--gold); margin:0 0 1rem; }
+      footer p, footer a{ color:var(--ink-soft); }
+      footer ul{ list-style:none; margin:0; padding:0; display:grid; gap:.5rem; }
+      footer a{ text-decoration:none; }
+      footer a:hover{ color:var(--gold); }
+      .foot-brand{ font-family:var(--serif); font-size:2.2rem; font-weight:700; line-height:1; }
+      .foot-brand em{ display:block; font-family:var(--cond); font-style:normal; font-weight:500; font-size:.75rem; letter-spacing:.42em; text-transform:uppercase; color:var(--gold); margin-top:.4rem; }
+      .legal{ margin-top:2.6rem; padding-top:1.2rem; border-top:1px solid var(--panel-line); display:flex; flex-wrap:wrap; gap:.6rem 1.6rem; color:var(--ink-faint); font-size:.9rem; }
+
+      .wa-float{
+        position:fixed; right:1.1rem; bottom:calc(1.1rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        z-index:55; width:60px; height:60px; border-radius:50%; background:#25d366; color:#fff;
+        display:grid; place-items:center; box-shadow:0 14px 34px rgba(0,0,0,.4); text-decoration:none;
+        transition:transform .25s ease;
+      }
+      .wa-float:hover{ transform:scale(1.08); }
+      .wa-float svg{ width:30px; height:30px; }
+
+      .reveal{ opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+      .reveal.in{ opacity:1; transform:none; }
+      .reveal.d1{ transition-delay:.08s; } .reveal.d2{ transition-delay:.16s; } .reveal.d3{ transition-delay:.24s; }
+
+      @media (max-width:1020px){
+        nav.main{ display:none; }
+        .burger{ display:grid; }
+        .head-actions{ margin-left:auto; }
+        .crew, .posts{ grid-template-columns:1fr 1fr; }
+        .barber{ min-height:420px; }
+        .visit, .book-grid{ grid-template-columns:1fr; }
+        .summary{ position:static; }
+        .foot-grid{ grid-template-columns:1fr 1fr; }
+      }
+      @media (max-width:640px){
+        :root{ --head-h:104px; }
+        .util .hide-s{ display:none; }
+        .util .util-tel{ display:none; }
+        .util{ padding:.42rem .9rem; gap:.7rem; }
+        .bar{ gap:.8rem; padding:.6rem .9rem; }
+        .brand{ gap:.55rem; }
+        .brand .name{ font-size:1.22rem; }
+        .brand .name em{ letter-spacing:.3em; }
+        .head-actions{ gap:.45rem; margin-left:auto; }
+        .lang-toggle button{ padding:.3rem .6rem; }
+        .brand .mark{ width:40px; height:40px; }
+        .head-actions .btn{ display:none; }
+        .crew, .posts{ grid-template-columns:1fr; }
+        .svc{ grid-template-columns:1fr auto; gap:1rem; }
+        .svc .idx{ display:none; }
+        .svc .go{ display:none; }
+        .sec-head{ flex-direction:column; align-items:flex-start; gap:.6rem; }
+        .sec-head p{ margin:0; }
+        .hero-meta div{ margin-right:1.2rem; padding-right:0; }
+        .foot-grid{ grid-template-columns:1fr; }
+        .gal img{ height:340px; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        *, *::before, *::after{ animation-duration:.001s !important; transition-duration:.001s !important; }
+        html{ scroll-behavior:auto; }
+        .reveal{ opacity:1; transform:none; }
+      }
+      a.svc, a.post{ text-decoration:none; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= BARRA FIJA ================= -->
+    <header class="site-head" id="siteHead">
+      <div class="util">
+        <span class="status" id="utilStatus"><i></i><span data-i18n="status.loading">…</span></span>
+        <span class="hide-s"><span class="dot-sep">◆</span>&nbsp; <span data-i18n="util.hours">Lun a Sáb 9–8 · Dom 10–3</span></span>
+        <span class="spacer"></span>
+        <span class="hide-s">1234 Main Street, Indianapolis, IN</span>
+        <a class="util-tel" href="tel:+13175550148">(317) 555-0148</a>
+      </div>
+      <div class="bar">
+        <a class="brand" href="./" aria-label="Corte Fino Barbería">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.8 20 19M8.2 16.2 20 5"/></svg>
+          </span>
+          <span class="name">Corte Fino<em>Barbería · Est. 2016</em></span>
+        </a>
+        <nav class="main" aria-label="Principal">
+          <a href="./" data-i18n="nav.home">Inicio</a>
+          <a href="servicios/" data-i18n="nav.services">Servicios</a>
+          <a href="barberos/" data-i18n="nav.barbers">Barberos</a>
+          <a href="galeria/" data-i18n="nav.gallery">Galería</a>
+          <a href="blog/" data-i18n="nav.blog">Blog</a>
+          <a href="contacto/" data-i18n="nav.visit">Visítanos</a>
+        </nav>
+        <div class="head-actions">
+          <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+            <button type="button" id="langEs" class="on">ES</button>
+            <button type="button" id="langEn">EN</button>
+          </div>
+          <a class="btn btn-gold btn-sm" href="reservar/" data-i18n="nav.book">Reservar cita</a>
+          <button class="burger" id="burger" type="button" aria-label="Menú" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-menu" id="mobileMenu" aria-label="Móvil">
+        <a href="./" data-i18n="nav.home">Inicio</a>
+        <a href="servicios/" data-i18n="nav.services">Servicios</a>
+        <a href="barberos/" data-i18n="nav.barbers">Barberos</a>
+        <a href="galeria/" data-i18n="nav.gallery">Galería</a>
+        <a href="blog/" data-i18n="nav.blog">Blog</a>
+        <a href="contacto/" data-i18n="nav.visit">Visítanos</a>
+        <a href="reservar/" data-i18n="nav.book">Reservar cita</a>
+      </nav>
+    </header>
+
+    <!-- ================= VISTA: PORTADA ================= -->
+    <div class="view" id="viewHome">
+    <main id="inicio">
+      <!-- ================= HERO ================= -->
+      <section class="hero">
+        <div class="hero-media"><img id="heroImg" src="assets/img-a3d4b4d6.jpg" alt="Interior de Corte Fino Barbería: sillones clásicos de cuero y espejos con luz cálida" /></div>
+        <div class="hero-shade"></div>
+        <div class="hero-inner">
+          <div class="hero-kicker" data-i18n="hero.kicker">Barbería clásica · Indianapolis</div>
+          <h1 data-i18n-html="hero.title">El corte se hace <em>sin prisa,</em> el estilo se nota.</h1>
+          <p class="lede" data-i18n="hero.lede">Cortes clásicos, fades limpios y barba con toalla caliente, con el cuidado de la barbería de antes y la precisión de hoy. Reserva en un minuto por WhatsApp.</p>
+          <div class="hero-chip" id="heroChip"><i></i><span>…</span></div>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="reservar/" data-i18n="hero.cta1">Reservar mi cita</a>
+            <a class="btn btn-ghost" href="servicios/" data-i18n="hero.cta2">Ver servicios y precios</a>
+          </div>
+          <div class="hero-meta">
+            <div><b>2016</b><span data-i18n="hero.m1">Desde</span></div>
+            <div><b>4.9 ★</b><span data-i18n="hero.m2">En Google</span></div>
+            <div><b>6</b><span data-i18n="hero.m3">Servicios</span></div>
+            <div><b>3</b><span data-i18n="hero.m4">Barberos</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ticker-clip"><div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div></div>
+
+      <!-- ================= SERVICIOS ================= -->
+      <section class="sec" id="servicios">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="no">01</span>
+            <h2 data-i18n-html="svc.title">Servicios <em>&amp; precios</em></h2>
+            <p data-i18n="svc.sub">Cada servicio tiene su propia página con fotos, qué incluye y cuánto dura. Toca uno para verlo completo.</p>
+          </div>
+          <div class="svc-list" id="svcTeaser"></div>
+          <div class="teaser-actions">
+            <a class="btn btn-ghost" href="servicios/"><span data-i18n="svc.viewAll">Ver todos los servicios</span></a>
+          </div>
+        </div>
+      </section>
+
+      <hr class="rule" />
+
+      <!-- ================= BARBEROS ================= -->
+      <section class="sec" id="barberos">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="no">02</span>
+            <h2 data-i18n-html="crew.title">Manos <em>expertas</em></h2>
+            <p data-i18n="crew.sub">Tres barberos, tres especialidades. Elige el tuyo al reservar — o pide “el primero disponible”.</p>
+          </div>
+          <div class="crew" id="crewGrid"></div>
+          <div class="teaser-actions">
+            <a class="btn btn-ghost" href="barberos/"><span data-i18n="crew.viewAll">Conoce a los barberos</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= GALERÍA ================= -->
+      <section class="sec" id="galeria" style="padding-top:1rem;">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="no">03</span>
+            <h2 data-i18n-html="gal.title">Trabajo <em>real</em></h2>
+            <p data-i18n="gal.sub">Fotos del local y de cortes hechos aquí, sin filtros de catálogo.</p>
+          </div>
+          <div class="gal-shell">
+            <div class="gal" id="galBox">
+              <div class="gal-track" id="galTrack"></div>
+            </div>
+            <div class="gal-nav">
+              <button class="gal-btn" id="galPrev" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button class="gal-btn" id="galNext" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+              <div class="gal-dots" id="galDots"></div>
+              <span class="gal-count" id="galCount"></span>
+            </div>
+          </div>
+          <div class="teaser-actions">
+            <a class="btn btn-ghost" href="galeria/"><span data-i18n="gal.viewAll">Ver la galería completa</span></a>
+          </div>
+        </div>
+      </section>
+
+      <hr class="rule" />
+
+      <!-- ================= OPINIONES ================= -->
+      <section class="sec" id="opiniones">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="no">04</span>
+            <h2 data-i18n-html="rev.title">Lo que dicen <em>los clientes</em></h2>
+            <p data-i18n="rev.sub">Reseñas de Google de clientes de la casa.</p>
+          </div>
+          <div class="rev-shell">
+            <div class="rev-viewport"><div class="rev-track" id="revTrack"></div></div>
+            <div class="rev-nav">
+              <button class="gal-btn" id="revPrev" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button class="gal-btn" id="revNext" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BLOG ================= -->
+      <section class="sec" id="blog" style="padding-top:1rem;">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="no">05</span>
+            <h2 data-i18n-html="blog.title">Del blog <em>de la casa</em></h2>
+            <p data-i18n="blog.sub">Consejos cortos de los barberos: cómo pedir tu corte, cuidar la barba y preparar a los niños.</p>
+          </div>
+          <div class="posts" id="postTeaser"></div>
+          <div class="teaser-actions">
+            <a class="btn btn-ghost" href="blog/"><span data-i18n="blog.viewAll">Ver todos los artículos</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RESERVA ================= -->
+      <section class="sec book-sec" id="reservar">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="no">06</span>
+            <h2 data-i18n-html="book.title">Reserva <em>tu silla</em></h2>
+            <p data-i18n="book.sub">Arma tu cita en cuatro pasos y confírmala por WhatsApp. Sin registros ni pagos por adelantado.</p>
+          </div>
+          <div class="teaser-actions" style="margin-top:0;">
+            <a class="btn btn-gold" href="reservar/" data-i18n="hero.cta1">Reservar mi cita</a>
+            <a class="btn btn-ghost" href="servicios/"><span data-i18n="svc.viewAll">Ver todos los servicios</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= VISÍTANOS ================= -->
+      <section class="sec" id="visitanos">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="no">07</span>
+            <h2 data-i18n-html="visit.title">Pásate <em>a vernos</em></h2>
+            <p data-i18n="visit.sub">Estacionamiento frente al local. Aceptamos clientes sin cita según disponibilidad.</p>
+          </div>
+          <div class="visit">
+            <div class="hours-card">
+              <h3 data-i18n="visit.hours">Horario</h3>
+              <div id="hoursList"></div>
+              <p class="addr"><b>1234 Main Street</b><br />Indianapolis, IN 46201<br /><a href="tel:+13175550148">(317) 555-0148</a></p>
+              <div class="visit-actions">
+                <a class="btn btn-gold btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=1234+Main+Street+Indianapolis+IN" target="_blank" rel="noopener" data-i18n="visit.dir">Cómo llegar</a>
+                <a class="btn btn-ghost btn-sm" href="tel:+13175550148" data-i18n="visit.call">Llamar ahora</a>
+              </div>
+            </div>
+            <div class="map-frame">
+              <iframe title="Mapa: Corte Fino Barbería, 1234 Main Street, Indianapolis, IN" src="https://www.google.com/maps?q=1234%20Main%20Street%2C%20Indianapolis%2C%20IN&amp;output=embed" loading="lazy"></iframe>
+            </div>
+          </div>
+          <div class="teaser-actions">
+            <a class="btn btn-ghost" href="contacto/"><span data-i18n="visit.viewAll">Ver contacto y cómo llegar</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    </div><!-- /viewHome -->
+
+    <!-- ================= FOOTER (compartido por todas las páginas) ================= -->
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <div class="foot-brand">Corte Fino<em>Barbería · Est. 2016</em></div>
+            <p style="max-width:36ch;" data-i18n="foot.about">Barbería clásica en Indianapolis. Cortes, fades y barba con toalla caliente, sin prisa y con cita o sin ella.</p>
+          </div>
+          <div>
+            <h4 data-i18n="foot.explore">Explorar</h4>
+            <ul>
+              <li><a href="servicios/" data-i18n="nav.services">Servicios</a></li>
+              <li><a href="barberos/" data-i18n="nav.barbers">Barberos</a></li>
+              <li><a href="blog/" data-i18n="nav.blog">Blog</a></li>
+              <li><a href="reservar/" data-i18n="nav.book">Reservar cita</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 data-i18n="foot.contact">Contacto</h4>
+            <ul>
+              <li>1234 Main Street, Indianapolis, IN 46201</li>
+              <li><a href="tel:+13175550148">(317) 555-0148</a></li>
+              <li><a href="https://wa.me/13175550148" target="_blank" rel="noopener">WhatsApp</a></li>
+              <li data-i18n="util.hours">Lun a Sáb 9–8 · Dom 10–3</li>
+            </ul>
+          </div>
+        </div>
+        <div class="legal">
+          <span>© 2026 Corte Fino Barbería.</span>
+          <span data-i18n="foot.rights">Todos los derechos reservados.</span>
+        </div>
+      </div>
+    </footer>
+
+    <a class="wa-float" href="https://wa.me/13175550148?text=Hola%20Corte%20Fino%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+    </a>
+
+    <script>
+    (function(){
+      "use strict";
+      var $ = function(s, c){ return (c||document).querySelector(s); };
+      var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+      var LANG = "es";
+      var WA = "13175550148";
+      var SVC_PAGE = {clasico:"corte-clasico",fade:"fade",completo:"corte-y-barba",afeitado:"afeitado",ninos:"ninos",diseno:"diseno"};
+
+      /* ============ HORARIO: 0=Dom … 6=Sáb · [abre, cierra] en horas ============ */
+      var HOURS = {0:[10,15],1:[9,20],2:[9,20],3:[9,20],4:[9,20],5:[9,20],6:[9,20]};
+      var DAYS = {
+        es:["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],
+        en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]
+      };
+
+      /* ============ TEXTOS DE INTERFAZ ============ */
+      var T = {
+        es:{
+          "status.loading":"Cargando horario…","util.hours":"Lun a Sáb 9–8 · Dom 10–3",
+          "nav.home":"Inicio","nav.services":"Servicios","nav.barbers":"Barberos","nav.gallery":"Galería","nav.blog":"Blog","nav.visit":"Visítanos","nav.book":"Reservar cita",
+          "svc.viewAll":"Ver todos los servicios","blog.viewAll":"Ver todos los artículos","crew.viewAll":"Conoce a los barberos","gal.viewAll":"Ver la galería completa","visit.viewAll":"Ver contacto y cómo llegar",
+          "idx.svcH":"Todos los <em>servicios</em>","idx.svcSub":"Seis servicios, cada uno con su propia página: foto, qué incluye, precio y duración. Toca uno para verlo completo y reservarlo desde ahí.",
+          "idx.blogH":"El blog <em>completo</em>","idx.blogSub":"Todos los artículos de la casa: guías de corte, cuidado de la barba en casa y cómo preparar el primer corte de los pequeños. Cada artículo tiene su propia página.",
+          "page.backHome":"Volver al inicio",
+          "hero.kicker":"Barbería clásica · Indianapolis",
+          "hero.title":"El corte se hace <em>sin prisa,</em> el estilo se nota.",
+          "hero.lede":"Cortes clásicos, fades limpios y barba con toalla caliente, con el cuidado de la barbería de antes y la precisión de hoy. Reserva en un minuto por WhatsApp.",
+          "hero.cta1":"Reservar mi cita","hero.cta2":"Ver servicios y precios",
+          "hero.m1":"Desde","hero.m2":"En Google","hero.m3":"Servicios","hero.m4":"Barberos",
+          "svc.title":"Servicios <em>&amp; precios</em>","svc.sub":"Cada servicio tiene su propia página con fotos, qué incluye y cuánto dura. Toca uno para verlo completo.",
+          "crew.title":"Manos <em>expertas</em>","crew.sub":"Tres barberos, tres especialidades. Elige el tuyo al reservar — o pide “el primero disponible”.",
+          "gal.title":"Trabajo <em>real</em>","gal.sub":"Fotos del local y de cortes hechos aquí, sin filtros de catálogo.",
+          "rev.title":"Lo que dicen <em>los clientes</em>","rev.sub":"Reseñas de Google de clientes de la casa.",
+          "blog.title":"Del blog <em>de la casa</em>","blog.sub":"Consejos cortos de los barberos: cómo pedir tu corte, cuidar la barba y preparar a los niños.",
+          "book.title":"Reserva <em>tu silla</em>","book.sub":"Arma tu cita en cuatro pasos y confírmala por WhatsApp. Sin registros ni pagos por adelantado.",
+          "book.s1":"Servicio","book.s2":"Barbero","book.s3":"Día","book.s4":"Hora","book.sum":"Tu cita",
+          "book.f1":"Servicio","book.f2":"Barbero","book.f3":"Día","book.f4":"Hora","book.total":"Total a pagar en el local",
+          "book.go":"Confirmar por WhatsApp","book.hint":"Te abrimos WhatsApp con el mensaje listo. Solo dale enviar.",
+          "visit.title":"Pásate <em>a vernos</em>","visit.sub":"Estacionamiento frente al local. Aceptamos clientes sin cita según disponibilidad.",
+          "visit.hours":"Horario","visit.dir":"Cómo llegar","visit.call":"Llamar ahora",
+          "foot.about":"Barbería clásica en Indianapolis. Cortes, fades y barba con toalla caliente, sin prisa y con cita o sin ella.",
+          "foot.explore":"Explorar","foot.contact":"Contacto","foot.rights":"Todos los derechos reservados.",
+          "page.back":"Volver","page.svcCrumb":"Servicios","page.incl":"Qué incluye","page.bookThis":"Reservar este servicio",
+          "page.ask":"Preguntar por WhatsApp","page.bookCta":"Reservar mi cita",
+          "page.moreSvc":"Otros servicios","page.moreBlog":"Más del blog",
+          "open.now":"Abierto ahora","closed.now":"Cerrado ahora","closes.at":"cierra","opens.at":"abre",
+          "today":"hoy","tomorrow":"mañana","any.barber":"El primero disponible","book.with":"Reservar con",
+          "read.more":"Leer artículo","min.read":"min de lectura","mins":"min",
+          "book.err":"Elige servicio, barbero, día y hora para continuar.",
+          "book.pickDay":"Primero elige el día","today.tag":"Hoy"
+        },
+        en:{
+          "status.loading":"Loading hours…","util.hours":"Mon–Sat 9–8 · Sun 10–3",
+          "nav.home":"Home","nav.services":"Services","nav.barbers":"Barbers","nav.gallery":"Gallery","nav.blog":"Blog","nav.visit":"Visit us","nav.book":"Book a chair",
+          "svc.viewAll":"See all services","blog.viewAll":"See all articles","crew.viewAll":"Meet the barbers","gal.viewAll":"See the full gallery","visit.viewAll":"See contact & directions",
+          "idx.svcH":"All <em>services</em>","idx.svcSub":"Six services, each with its own page: photo, what's included, price and duration. Tap one to see it in full and book from there.",
+          "idx.blogH":"The full <em>blog</em>","idx.blogSub":"Every article from the house: cut guides, beard care at home and how to prep the kids' first haircut. Each article has its own page.",
+          "page.backHome":"Back to home",
+          "hero.kicker":"Classic barbershop · Indianapolis",
+          "hero.title":"A cut done <em>without rushing,</em> style you can see.",
+          "hero.lede":"Classic cuts, clean fades and hot-towel beard work, with old-school barbershop care and modern precision. Book in a minute on WhatsApp.",
+          "hero.cta1":"Book my appointment","hero.cta2":"See services & prices",
+          "hero.m1":"Since","hero.m2":"On Google","hero.m3":"Services","hero.m4":"Barbers",
+          "svc.title":"Services <em>&amp; prices</em>","svc.sub":"Every service has its own page with photos, what's included and how long it takes. Tap one to see it in full.",
+          "crew.title":"Expert <em>hands</em>","crew.sub":"Three barbers, three specialties. Pick yours when you book — or ask for “first available”.",
+          "gal.title":"Real <em>work</em>","gal.sub":"Photos of the shop and of cuts done right here, no catalog filters.",
+          "rev.title":"What <em>clients</em> say","rev.sub":"Google reviews from our regulars.",
+          "blog.title":"From the <em>house blog</em>","blog.sub":"Short tips from the barbers: how to ask for your cut, care for your beard and prep the kids.",
+          "book.title":"Book <em>your chair</em>","book.sub":"Build your appointment in four steps and confirm on WhatsApp. No sign-ups, no prepayment.",
+          "book.s1":"Service","book.s2":"Barber","book.s3":"Day","book.s4":"Time","book.sum":"Your appointment",
+          "book.f1":"Service","book.f2":"Barber","book.f3":"Day","book.f4":"Time","book.total":"Total, pay at the shop",
+          "book.go":"Confirm on WhatsApp","book.hint":"We'll open WhatsApp with the message ready. Just hit send.",
+          "visit.title":"Come <em>see us</em>","visit.sub":"Parking right in front. Walk-ins welcome when chairs are free.",
+          "visit.hours":"Hours","visit.dir":"Get directions","visit.call":"Call now",
+          "foot.about":"Classic barbershop in Indianapolis. Cuts, fades and hot-towel beard work, unhurried — by appointment or walk-in.",
+          "foot.explore":"Explore","foot.contact":"Contact","foot.rights":"All rights reserved.",
+          "page.back":"Back","page.svcCrumb":"Services","page.incl":"What's included","page.bookThis":"Book this service",
+          "page.ask":"Ask on WhatsApp","page.bookCta":"Book my appointment",
+          "page.moreSvc":"More services","page.moreBlog":"More from the blog",
+          "open.now":"Open now","closed.now":"Closed now","closes.at":"closes","opens.at":"opens",
+          "today":"today","tomorrow":"tomorrow","any.barber":"First available","book.with":"Book with",
+          "read.more":"Read article","min.read":"min read","mins":"min",
+          "book.err":"Pick a service, barber, day and time to continue.",
+          "book.pickDay":"Pick a day first","today.tag":"Today"
+        }
+      };
+      function t(k){ return (T[LANG] && T[LANG][k]) || T.es[k] || k; }
+
+      /* ============ DATOS ============ */
+      var SERVICES = [
+        { id:"clasico", price:30, mins:45, img:"assets/img-873146b7.jpg",
+          name:{es:"Corte clásico", en:"Classic cut"},
+          short:{es:"Máquina y tijera, con el acabado de siempre.", en:"Clippers and shears, finished the traditional way."},
+          body:{es:["El corte de toda la vida, hecho con calma: máquina y tijera, contornos limpios y el peinado final con producto según tu tipo de cabello.","Es el servicio ideal si buscas un look limpio que crece bien y se mantiene fácil entre visitas. Antes de empezar, el barbero te pregunta cómo lo llevas normalmente y te sugiere ajustes según tu remolino y tu rutina."],
+                en:["The timeless cut, done unhurried: clippers and shears, clean edges and a final style with product matched to your hair type.","It's the right pick if you want a clean look that grows out well and stays easy between visits. Before starting, your barber asks how you usually wear it and suggests tweaks for your cowlicks and routine."]},
+          incl:{es:["Consulta rápida de estilo","Corte a máquina y tijera","Contornos y patillas a navaja","Peinado final con producto"],
+                en:["Quick style consult","Clipper and shear cut","Razor-finished edges and sideburns","Final style with product"]} },
+        { id:"fade", price:35, mins:50, img:"assets/img-ead92680.webp",
+          name:{es:"Fade / degradado", en:"Fade"},
+          short:{es:"Degradado bajo, medio o alto, difuminado a mano.", en:"Low, mid or high fade, blended by hand."},
+          body:{es:["El degradado se trabaja por capas y se difumina a mano hasta que no se vea ninguna línea. Bajo, medio, alto o skin fade: tú eliges la altura y nosotros cuidamos la transición.","Incluye la raya lateral marcada si la quieres, y el acabado de contornos a navaja para que el fade se vea fresco más días."],
+                en:["The fade is built in layers and blended by hand until no line shows. Low, mid, high or skin fade: you pick the height, we take care of the transition.","A hard part is included if you want one, plus razor-finished edges so the fade stays fresh longer."]},
+          incl:{es:["Fade bajo, medio, alto o skin","Difuminado a mano, sin líneas","Raya lateral si la pides","Contornos a navaja"],
+                en:["Low, mid, high or skin fade","Hand-blended, no visible lines","Hard part on request","Razor-finished edges"]} },
+        { id:"completo", price:50, mins:75, img:"assets/img-64e630ac.jpg",
+          name:{es:"Corte + barba", en:"Cut + beard"},
+          short:{es:"El servicio completo: corte o fade más arreglo de barba.", en:"The full service: cut or fade plus beard work."},
+          body:{es:["Nuestro servicio favorito de la casa: corte o fade completo y arreglo de barba con toalla caliente, navaja y aceite final. Sales renovado en una sola visita.","La toalla caliente abre el poro y suaviza la barba antes de perfilar, así la navaja pasa sin irritar y el acabado dura más."],
+                en:["Our house favorite: a full cut or fade plus beard shaping with a hot towel, straight razor and finishing oil. You leave renewed in a single visit.","The hot towel opens the pores and softens the beard before edging, so the razor glides without irritation and the finish lasts longer."]},
+          incl:{es:["Corte clásico o fade a elegir","Toalla caliente","Perfilado de barba a navaja","Aceite y bálsamo final"],
+                en:["Classic cut or fade, your choice","Hot towel","Straight-razor beard shaping","Finishing oil and balm"]} },
+        { id:"afeitado", price:30, mins:40, img:"assets/img-05e49f6c.jpg",
+          name:{es:"Afeitado clásico", en:"Classic shave"},
+          short:{es:"Navaja, toalla caliente y calma. El ritual completo.", en:"Straight razor, hot towel and calm. The full ritual."},
+          body:{es:["Afeitado a navaja como se hacía antes: toalla caliente, espuma batida a brocha, dos pasadas y toalla fría para cerrar. Cuarenta minutos de pausa en mitad del día.","Si tu piel se irrita con la máquina, este es tu servicio: la navaja bien preparada irrita menos y deja el acabado más cerrado."],
+                en:["A straight-razor shave the old way: hot towel, brush-lathered foam, two passes and a cold towel to finish. Forty minutes of pause in the middle of your day.","If your skin gets irritated by electric razors, this is your service: a well-prepped blade irritates less and leaves a closer finish."]},
+          incl:{es:["Toalla caliente y preparación de la piel","Espuma batida a brocha","Dos pasadas a navaja","Toalla fría y bálsamo"],
+                en:["Hot towel and skin prep","Brush-lathered foam","Two straight-razor passes","Cold towel and balm"]} },
+        { id:"ninos", price:25, mins:40, img:"assets/img-d07ab820.webp",
+          name:{es:"Corte para niños", en:"Kids' cut"},
+          short:{es:"Para niños hasta 12 años, con paciencia y sin prisas.", en:"For kids up to 12, patient and unhurried."},
+          body:{es:["Los primeros cortes marcan cómo un niño vive la barbería. Aquí no hay prisa: puede mirar, preguntar y acostumbrarse al sonido de la máquina antes de empezar.","Trabajamos con niños desde los 2 años. Si es su primer corte, guarda un mechón de recuerdo sin costo."],
+                en:["First haircuts shape how a kid feels about the barbershop. Here there's no rush: they can watch, ask questions and get used to the clipper sound before we start.","We cut for kids from age 2. If it's their very first cut, we'll save a keepsake lock at no charge."]},
+          incl:{es:["Barberos con paciencia comprobada","Sin prisa: el niño marca el ritmo","Mechón de recuerdo en el primer corte","Peinado sencillo incluido"],
+                en:["Patient, kid-tested barbers","No rush: the child sets the pace","Keepsake lock on a first cut","Simple style included"]} },
+        { id:"diseno", price:15, mins:20, img:"assets/img-187cb93f.jpg",
+          name:{es:"Diseño y líneas", en:"Designs & lines"},
+          short:{es:"Líneas, figuras y freestyle a navaja y máquina.", en:"Lines, shapes and freestyle with razor and clippers."},
+          body:{es:["Líneas limpias, figuras y diseños freestyle hechos a navaja y máquina de detalle. Trae una foto de referencia o describe la idea y la dibujamos contigo antes de empezar.","El diseño se ve mejor sobre un fade fresco: si vienes solo por el diseño, revisamos el largo y te decimos con honestidad cómo va a quedar."],
+                en:["Clean lines, shapes and freestyle designs done with a razor and detail trimmers. Bring a reference photo or describe the idea and we'll sketch it with you before starting.","Designs look best over a fresh fade: if you come in just for the design, we'll check the length and honestly tell you how it will turn out."]},
+          incl:{es:["Diseño a navaja y máquina de detalle","Foto de referencia bienvenida","Retoque de líneas incluido","Precio según complejidad, acordado antes"],
+                en:["Razor and detail-trimmer design","Reference photos welcome","Line touch-up included","Price by complexity, agreed upfront"]} }
+      ];
+
+      var BARBERS = [
+        { id:"marco", img:"assets/img-873146b7.jpg", name:"Marco Reyes",
+          role:{es:"Fundador · Master barber", en:"Founder · Master barber"},
+          bio:{es:"Doce años de oficio. Clásicos, barba y navaja: si buscas el ritual completo, es tu silla.", en:"Twelve years in the trade. Classics, beard and razor work: if you want the full ritual, this is your chair."} },
+        { id:"andres", img:"assets/img-02b40241.jpg", name:"Andrés Molina",
+          role:{es:"Fades y diseños", en:"Fades & designs"},
+          bio:{es:"Especialista en degradados y freestyle. Trae la foto de lo que quieres y lo deja igual.", en:"Fade and freestyle specialist. Bring a photo of what you want and he'll match it."} },
+        { id:"luis", img:"assets/img-b3669290.jpg", name:"Luis Fernando Paz",
+          role:{es:"Barba y niños", en:"Beards & kids"},
+          bio:{es:"La mano más paciente de la casa. Barbas detalladas y los primeros cortes de los pequeños.", en:"The most patient hand in the house. Detailed beards and kids' first haircuts."} }
+      ];
+
+      var GALLERY = [
+        { img:"assets/img-a3d4b4d6.jpg", cap:{es:"El local, en Main Street", en:"The shop, on Main Street"} },
+        { img:"assets/img-187cb93f.jpg", cap:{es:"Fade alto con raya lateral", en:"High fade with a hard part"} },
+        { img:"assets/img-64e630ac.jpg", cap:{es:"Arreglo de barba a navaja", en:"Straight-razor beard work"} },
+        { img:"assets/img-05e49f6c.jpg", cap:{es:"Navaja, tijera y máquina clásica", en:"Razor, shears and classic clippers"} },
+        { img:"assets/img-d07ab820.webp", cap:{es:"Cortes para niños, sin prisa", en:"Kids' cuts, no rush"} },
+        { img:"assets/img-ead92680.webp", cap:{es:"Degradado difuminado a mano", en:"Hand-blended fade"} }
+      ];
+
+      var REVIEWS = [
+        { name:"Jonathan R.", meta:{es:"Cliente desde 2021", en:"Client since 2021"},
+          text:{es:"Marco entendió <em>a la primera</em> la foto que le enseñé. Es el primer fade que me dura tres semanas viéndose limpio.", en:"Marco nailed the photo I showed him <em>on the first try</em>. It's the first fade that still looks clean three weeks later."} },
+        { name:"Stephanie M.", meta:{es:"Mamá de cliente de 5 años", en:"Mom of a 5-year-old client"},
+          text:{es:"Le cortan el pelo a mi hijo con Luis desde que cumplió 5 años. <em>Paciencia total</em>, y el niño sale feliz.", en:"Luis has cut my son's hair since he turned 5. <em>Total patience</em>, and the kid leaves happy."} },
+        { name:"Carlos G.", meta:{es:"Corte + barba", en:"Cut + beard regular"},
+          text:{es:"La toalla caliente y la navaja son <em>de otro nivel</em>. Reservo por WhatsApp en un minuto y siempre me toca a mi hora.", en:"The hot towel and razor are <em>on another level</em>. I book on WhatsApp in a minute and I'm always in the chair on time."} },
+        { name:"Devon W.", meta:{es:"Cliente desde 2023", en:"Client since 2023"},
+          text:{es:"Pedí el degradado sin saber bien qué quería y Andrés me explicó las opciones <em>sin venderme nada</em>. Volví fijo.", en:"I asked for a fade without really knowing what I wanted and Andrés explained the options <em>without upselling me</em>. I'm a regular now."} }
+      ];
+
+      var POSTS = [
+        { id:"pedir-fade", img:"assets/img-ead92680.webp", date:{es:"12 de diciembre de 2026", en:"December 12, 2026"}, read:4,
+          tag:{es:"Guías de corte", en:"Cut guides"},
+          title:{es:"Cómo pedir un fade y salir contento", en:"How to ask for a fade and leave happy"},
+          excerpt:{es:"Bajo, medio, alto o skin: la diferencia está en dos dedos. Te explicamos cómo hablar el idioma del degradado.", en:"Low, mid, high or skin: the difference is two fingers. We explain how to speak fade."},
+          body:{es:["La mayoría de los fades que salen mal no fallan por la máquina: fallan por la conversación. “Un degradado” puede significar cuatro cosas distintas, y cada barbero lo interpreta a su manera si no le das referencias.",
+                    "La altura manda. Un fade bajo empieza a difuminar justo encima de la oreja y se ve más clásico; el medio es el más versátil; el alto sube casi hasta la sien y se ve más marcado. Piénsalo en dedos: bajo, un dedo; medio, dos; alto, tres.",
+                    "El segundo dato es el largo de arriba: ¿lo peinas hacia un lado, hacia atrás o lo dejas con textura? Y el tercero, la foto. Una sola foto de referencia ahorra diez minutos de explicaciones y casi siempre acierta."],
+                en:["Most fades that go wrong don't fail at the clippers: they fail in the conversation. “A fade” can mean four different things, and every barber reads it his own way without references.",
+                    "Height rules. A low fade starts blending just above the ear and looks more classic; mid is the most versatile; high climbs almost to the temple and looks sharper. Think in fingers: low is one, mid is two, high is three.",
+                    "The second detail is the length on top: side part, slicked back, or textured? And the third is a photo. One reference photo saves ten minutes of explaining and almost always lands it."]},
+          tips:{es:["Trae una foto del corte que quieres","Di la altura en dedos: bajo, medio o alto","Explica cómo te peinas en casa","Si es tu primera vez, empieza por un fade medio"],
+                en:["Bring a photo of the cut you want","Say the height in fingers: low, mid or high","Explain how you style it at home","First time? Start with a mid fade"]} },
+        { id:"rutina-barba", img:"assets/img-64e630ac.jpg", date:{es:"28 de noviembre de 2026", en:"November 28, 2026"}, read:3,
+          tag:{es:"Cuidado en casa", en:"Home care"},
+          title:{es:"Barba cuidada en casa: la rutina de 5 minutos", en:"A tidy beard at home: the 5-minute routine"},
+          excerpt:{es:"Ni diez productos ni media hora: agua tibia, peine, aceite y un retoque de contornos una vez por semana.", en:"Not ten products or half an hour: warm water, a comb, oil and a weekly edge touch-up."},
+          body:{es:["Una barba se ve cuidada por tres cosas: que esté limpia, que el vello esté suave y que los contornos estén marcados. Todo lo demás es opcional, y la rutina completa cabe en cinco minutos después de la ducha.",
+                    "Con la barba todavía tibia y húmeda, péinala hacia abajo para desenredar y ver el largo real. Aplica 3 o 4 gotas de aceite en las palmas y repártelo hasta la piel, no solo por encima: la piel seca es la que pica y descama.",
+                    "Una vez por semana, marca el contorno de la mejilla y el cuello. La regla del cuello: dos dedos por encima de la manzana de Adán. Si dudas, déjalo un poco más abajo; siempre se puede subir en tu próxima visita."],
+                en:["A beard looks cared for thanks to three things: it's clean, the hair is soft and the edges are sharp. Everything else is optional, and the whole routine fits in five minutes after your shower.",
+                    "While the beard is still warm and damp, comb it downward to detangle and see the true length. Work 3 or 4 drops of oil between your palms and into the skin, not just over the top: dry skin is what itches and flakes.",
+                    "Once a week, edge the cheek and neck lines. The neck rule: two fingers above the Adam's apple. When in doubt, leave it a touch lower; we can always raise it at your next visit."]},
+          tips:{es:["Aceite después de la ducha, sobre la barba húmeda","Peina siempre hacia abajo antes de recortar","Contorno del cuello: dos dedos sobre la manzana de Adán","Retoca los contornos una vez por semana"],
+                en:["Oil after the shower, on a damp beard","Always comb downward before trimming","Neck line: two fingers above the Adam's apple","Touch up edges once a week"]} },
+        { id:"primer-corte", img:"assets/img-d07ab820.webp", date:{es:"15 de noviembre de 2026", en:"November 15, 2026"}, read:3,
+          tag:{es:"Familia", en:"Family"},
+          title:{es:"El primer corte de tu hijo: cómo prepararlo", en:"Your kid's first haircut: how to prep them"},
+          excerpt:{es:"Sin miedo a la máquina ni carreras: así convertimos el primer corte en un buen recuerdo (mechón incluido).", en:"No fear of the clippers, no rushing: how we turn a first haircut into a good memory (keepsake lock included)."},
+          body:{es:["El primer corte sale bien cuando el niño llega sin sorpresas. Una visita previa solo a mirar —saludar, ver los sillones, escuchar la máquina de lejos— vale más que cualquier explicación en casa.",
+                    "Elige una hora tranquila: entre semana por la mañana el local está calmado y podemos ir a su ritmo. Evita la hora de la siesta y trae su snack o juguete conocido; lo familiar baja cualquier nervio.",
+                    "Durante el corte puede sentarse en tu regazo si lo necesita. Y al final guardamos el primer mechón en un sobre con su nombre y la fecha, sin costo: la mayoría de las familias lo agradece años después."],
+                en:["A first haircut goes well when the child arrives without surprises. A quick visit beforehand just to look around —say hi, see the chairs, hear the clippers from afar— beats any at-home explanation.",
+                    "Pick a quiet time: weekday mornings the shop is calm and we can go at their pace. Avoid nap time and bring a familiar snack or toy; familiar things calm nerves.",
+                    "During the cut they can sit on your lap if needed. And at the end we save the first lock in an envelope with their name and the date, free of charge: most families treasure it years later."]},
+          tips:{es:["Haz una visita previa solo a mirar","Reserva entre semana por la mañana","Trae un snack o juguete conocido","El primer mechón de recuerdo va por la casa"],
+                en:["Do a look-around visit first","Book a weekday morning","Bring a familiar snack or toy","The keepsake first lock is on us"]} }
+      ];
+
+      var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+      var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+
+      /* ============ FORMATO DE HORA ============ */
+      function fmtHour(h){
+        if(LANG === "es"){
+          var hh = h % 12; if(hh === 0) hh = 12;
+          return hh + ":00 " + (h < 12 || h === 24 ? "a. m." : "p. m.");
+        }
+        var h2 = h % 12; if(h2 === 0) h2 = 12;
+        return h2 + ":00 " + (h < 12 || h === 24 ? "AM" : "PM");
+      }
+      function fmtHourShort(h){
+        if(LANG === "es"){ var hh = h % 12; if(hh===0) hh=12; return hh + " " + (h<12 ? "a. m." : "p. m."); }
+        var h2 = h % 12; if(h2===0) h2=12; return h2 + " " + (h<12 ? "AM" : "PM");
+      }
+
+      /* ============ ESTADO ABIERTO / CERRADO (hora de Indianápolis) ============ */
+      function indyNow(){
+        try{
+          var parts = new Intl.DateTimeFormat("en-US",{ timeZone:"America/Indianapolis", weekday:"short", hour:"2-digit", minute:"2-digit", hour12:false }).formatToParts(new Date());
+          var map = {}; parts.forEach(function(p){ map[p.type] = p.value; });
+          var wd = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[map.weekday];
+          var hr = parseInt(map.hour,10) % 24;
+          return { day: wd, hour: hr, min: parseInt(map.minute,10) };
+        }catch(e){
+          var d = new Date(); return { day:d.getDay(), hour:d.getHours(), min:d.getMinutes() };
+        }
+      }
+      function statusInfo(){
+        var n = indyNow(), h = HOURS[n.day], cur = n.hour + n.min/60;
+        if(cur >= h[0] && cur < h[1]) return { open:true, text: t("open.now") + " · " + t("closes.at") + " " + fmtHourShort(h[1]) };
+        for(var i=0;i<8;i++){
+          var d = (n.day + i) % 7, hh = HOURS[d];
+          if(i===0 && cur >= hh[0]) continue;
+          var when = i===0 ? t("today") : (i===1 ? t("tomorrow") : DAYS[LANG][d]);
+          return { open:false, text: t("closed.now") + " · " + t("opens.at") + " " + when + " " + fmtHourShort(hh[0]) };
+        }
+        return { open:false, text:t("closed.now") };
+      }
+      function renderStatus(){
+        var s = statusInfo();
+        var u = $("#utilStatus");
+        u.classList.toggle("closed", !s.open);
+        u.querySelector("span").textContent = s.text;
+        var chip = $("#heroChip");
+        chip.classList.toggle("closed", !s.open);
+        chip.querySelector("span").textContent = s.text + " — 1234 Main Street, Indianapolis";
+      }
+
+      /* ============ RENDER: SERVICIOS ============ */
+      function svcRow(s, i){
+        return '<a class="svc" href="servicios/' + SVC_PAGE[s.id] + '.html">' +
+          '<span class="idx">' + (i+1 < 10 ? "0" : "") + (i+1) + '</span>' +
+          '<span class="txt"><h3>' + s.name[LANG] + '</h3><p>' + s.short[LANG] + '</p></span>' +
+          '<span class="price"><b>$' + s.price + '</b><span>' + s.mins + ' ' + t("mins") + '</span></span>' +
+          '<span class="go">' + ARROW + '</span></a>';
+      }
+      function renderServices(){
+        var teaser = $("#svcTeaser"); if(teaser){ teaser.innerHTML = SERVICES.slice(0,3).map(svcRow).join(""); }
+      }
+
+      /* ============ RENDER: BARBEROS ============ */
+      function renderCrew(){
+        $("#crewGrid").innerHTML = BARBERS.map(function(b, i){
+          return '<article class="barber">' +
+            '<img src="' + b.img + '" alt="' + b.name + '" loading="lazy" />' +
+            '<div class="info"><div class="role">' + b.role[LANG] + '</div><h3>' + b.name + '</h3><p>' + b.bio[LANG] + '</p>' +
+            '<a class="btn btn-sm" href="reservar/?b=' + b.id + '">' + t("book.with") + ' ' + b.name.split(" ")[0] + '</a></div></article>';
+        }).join("");
+        observeReveals();
+      }
+
+      /* ============ RENDER: GALERÍA ============ */
+      var galIdx = 0, galTimer = null;
+      function renderGallery(){
+        $("#galTrack").innerHTML = GALLERY.map(function(g, i){
+          return '<figure><img src="' + g.img + '" alt="' + g.cap[LANG] + '" ' + (i? 'loading="lazy"' : '') + ' /><figcaption><b>' + (i+1) + ' / ' + GALLERY.length + '</b>' + g.cap[LANG] + '</figcaption></figure>';
+        }).join("");
+        $("#galDots").innerHTML = GALLERY.map(function(_, i){
+          return '<button type="button" data-g="' + i + '" aria-label="Foto ' + (i+1) + '"></button>';
+        }).join("");
+        $$("#galDots button").forEach(function(d){
+          d.addEventListener("click", function(){ galGo(parseInt(d.getAttribute("data-g"),10)); restartGal(); });
+        });
+        galGo(galIdx);
+      }
+      function galGo(i){
+        galIdx = (i + GALLERY.length) % GALLERY.length;
+        $("#galTrack").style.transform = "translateX(-" + (galIdx*100) + "%)";
+        $$("#galDots button").forEach(function(d, j){ d.classList.toggle("on", j===galIdx); });
+        $("#galCount").textContent = (galIdx+1) + " — " + GALLERY.length;
+      }
+      function restartGal(){ clearInterval(galTimer); galTimer = setInterval(function(){ galGo(galIdx+1); }, 5200); }
+
+      /* ============ RENDER: OPINIONES ============ */
+      var revIdx = 0, revTimer = null;
+      function renderReviews(){
+        $("#revTrack").innerHTML = REVIEWS.map(function(r){
+          var initials = r.name.split(" ").map(function(w){ return w[0]; }).join("").slice(0,2);
+          return '<div class="rev"><div class="stars" aria-label="5 estrellas">★★★★★</div>' +
+            '<blockquote>' + r.text[LANG] + '</blockquote>' +
+            '<div class="who"><span class="ava">' + initials + '</span><span><b>' + r.name + '</b><span>' + r.meta[LANG] + '</span></span></div></div>';
+        }).join("");
+        revGo(revIdx);
+      }
+      function revGo(i){
+        revIdx = (i + REVIEWS.length) % REVIEWS.length;
+        $("#revTrack").style.transform = "translateX(-" + (revIdx*100) + "%)";
+      }
+      function restartRev(){ clearInterval(revTimer); revTimer = setInterval(function(){ revGo(revIdx+1); }, 6500); }
+
+      /* ============ RENDER: BLOG ============ */
+      function postCard(p){
+        return '<a class="post" href="blog/' + p.id + '.html">' +
+          '<span class="ph"><img src="' + p.img + '" alt="" loading="lazy" /></span>' +
+          '<span class="body"><span class="meta">' + p.tag[LANG] + ' · ' + p.date[LANG] + '</span>' +
+          '<h3>' + p.title[LANG] + '</h3><p>' + p.excerpt[LANG] + '</p>' +
+          '<span class="read">' + t("read.more") + ' · ' + p.read + ' ' + t("min.read") + ' ' + ARROW + '</span></span></a>';
+      }
+      function renderPosts(){
+        var teaser = $("#postTeaser"); if(teaser){ teaser.innerHTML = POSTS.slice(0,2).map(postCard).join(""); }
+        observeReveals();
+      }
+
+      /* ============ RENDER: HORARIO ============ */
+      function renderHours(){
+        var today = indyNow().day;
+        var order = [1,2,3,4,5,6,0];
+        $("#hoursList").innerHTML = order.map(function(d){
+          var h = HOURS[d];
+          return '<div class="hrow' + (d===today ? " today" : "") + '"><span>' + DAYS[LANG][d] + (d===today ? '<span class="tag">' + t("today.tag") + '</span>' : '') + '</span><span>' + fmtHour(h[0]) + " – " + fmtHour(h[1]) + '</span></div>';
+        }).join("");
+      }
+
+      /* ============ IDIOMA ============ */
+      function applyLang(){
+        document.documentElement.lang = LANG;
+        document.documentElement.setAttribute("data-lang", LANG);
+        $$("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+        $$("[data-i18n-html]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+        $("#langEs").classList.toggle("on", LANG==="es");
+        $("#langEn").classList.toggle("on", LANG==="en");
+        renderServices(); renderCrew(); renderGallery(); renderReviews(); renderPosts(); renderHours();
+        renderStatus();
+      }
+      $("#langEs").addEventListener("click", function(){ if(LANG!=="es"){ LANG="es"; applyLang(); } });
+      $("#langEn").addEventListener("click", function(){ if(LANG!=="en"){ LANG="en"; applyLang(); } });
+
+      /* ============ VARIOS: header, menú, ticker, reveal, parallax ============ */
+      function scrollToId(id){
+        var el = document.getElementById(id);
+        if(el) el.scrollIntoView({ behavior:"smooth", block:"start" });
+      }
+      var head = $("#siteHead");
+      window.addEventListener("scroll", function(){
+        head.classList.toggle("scrolled", window.scrollY > 12);
+        var y = window.scrollY;
+        if(y < window.innerHeight && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+          $("#heroImg").style.transform = "translateY(" + (y * 0.22) + "px)";
+        }
+      }, { passive:true });
+
+      var burger = $("#burger"), mMenu = $("#mobileMenu");
+      burger.addEventListener("click", function(){
+        var open = mMenu.classList.toggle("open");
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      $$("#mobileMenu a").forEach(function(a){ a.addEventListener("click", function(){ mMenu.classList.remove("open"); }); });
+
+      (function buildTicker(){
+        var items = SERVICES.map(function(s){ return s.name.es; }).concat(["Toalla caliente","Navaja clásica","Desde 2016"]);
+        var seq = items.map(function(x){ return "<span>" + x + " <b>◆</b></span>"; }).join("");
+        $("#tickerTrack").innerHTML = seq + seq;
+      })();
+
+      var io = null;
+      function observeReveals(){
+        var els = $$(".reveal:not(.in)");
+        if(!("IntersectionObserver" in window)){ els.forEach(function(e){ e.classList.add("in"); }); return; }
+        if(!io){
+          io = new IntersectionObserver(function(entries){
+            entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+          }, { threshold:.12 });
+        }
+        els.forEach(function(e){ io.observe(e); });
+        setTimeout(function(){
+          $$(".reveal:not(.in)").forEach(function(e){
+            if(e.getBoundingClientRect().top < window.innerHeight * 2) e.classList.add("in");
+          });
+        }, 1800);
+      }
+
+      /* Galería: botones y arrastre */
+      $("#galPrev").addEventListener("click", function(){ galGo(galIdx-1); restartGal(); });
+      $("#galNext").addEventListener("click", function(){ galGo(galIdx+1); restartGal(); });
+      (function(){
+        var box = $("#galBox"), x0 = null;
+        box.addEventListener("pointerdown", function(e){ x0 = e.clientX; });
+        box.addEventListener("pointerup", function(e){
+          if(x0===null) return;
+          var dx = e.clientX - x0;
+          if(Math.abs(dx) > 42){ galGo(galIdx + (dx < 0 ? 1 : -1)); restartGal(); }
+          x0 = null;
+        });
+      })();
+      $("#revPrev").addEventListener("click", function(){ revGo(revIdx-1); restartRev(); });
+      $("#revNext").addEventListener("click", function(){ revGo(revIdx+1); restartRev(); });
+
+      /* ============ INICIO ============ */
+      applyLang();
+      observeReveals();
+      restartGal(); restartRev();
+      setInterval(renderStatus, 60000);
+    })();
+    </script>
+  </body>
+</html>

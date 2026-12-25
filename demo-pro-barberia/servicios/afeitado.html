@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Afeitado clásico — Corte Fino Barbería · Indianapolis</title>
+    <meta name="description" content="Afeitado clásico: Navaja, toalla caliente y calma. El ritual completo. Precio $30 · 40 min — Corte Fino Barbería, Indianapolis. Reserva por WhatsApp." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Barlow+Condensed:wght@500;600&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root{
+        --bg:#0c120e;
+        --bg-2:#111a14;
+        --bg-3:#182219;
+        --panel:rgba(240,231,211,.045);
+        --panel-line:rgba(240,231,211,.14);
+        --ink:#f0e7d3;
+        --ink-soft:rgba(240,231,211,.72);
+        --ink-faint:rgba(240,231,211,.48);
+        --gold:#d9a441;
+        --gold-2:#b9822e;
+        --gold-ink:#1a1408;
+        --green:#7fae7a;
+        --red:#e0684f;
+        --head-bg:rgba(12,18,14,.78);
+        --shadow:0 24px 60px rgba(0,0,0,.45);
+        --serif:"Cormorant Garamond",Georgia,serif;
+        --cond:"Barlow Condensed","Arial Narrow",sans-serif;
+        --sans:"Barlow",system-ui,sans-serif;
+        --head-h:118px;
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:var(--sans); font-size:17px; line-height:1.55;
+        -webkit-font-smoothing:antialiased; overflow-x:hidden;
+      }
+      img{ display:block; max-width:100%; }
+      a{ color:inherit; }
+      ::selection{ background:var(--gold); color:var(--gold-ink); }
+      .wrap{ max-width:1180px; margin:0 auto; padding:0 1.25rem; }
+
+      /* ---------- Barra fija de cristal ---------- */
+      .site-head{
+        position:fixed; inset:0 0 auto 0; z-index:60;
+        background:var(--head-bg);
+        -webkit-backdrop-filter:blur(14px) saturate(1.3);
+        backdrop-filter:blur(14px) saturate(1.3);
+        border-bottom:1px solid transparent;
+        transition:border-color .35s ease, box-shadow .35s ease;
+      }
+      .site-head.scrolled{ border-bottom-color:var(--panel-line); box-shadow:0 12px 34px rgba(0,0,0,.28); }
+      .util{
+        display:flex; align-items:center; gap:1.1rem;
+        max-width:1280px; margin:0 auto; padding:.42rem 1.25rem;
+        font-family:var(--cond); font-size:.86rem; letter-spacing:.14em; text-transform:uppercase;
+        color:var(--ink-soft); border-bottom:1px solid var(--panel-line);
+        overflow:hidden; white-space:nowrap;
+      }
+      .util .dot-sep{ color:var(--gold); }
+      .util .spacer{ flex:1; }
+      .util .status{ min-width:0; }
+      .util .status span{ overflow:hidden; text-overflow:ellipsis; }
+      .util a{ text-decoration:none; padding:.2rem 0; flex:none; }
+      .util a:hover{ color:var(--gold); }
+      .status{ display:inline-flex; align-items:center; gap:.45rem; font-weight:600; }
+      .status i{ width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 0 rgba(127,174,122,.5); animation:pulse 2.4s infinite; flex:none; }
+      .status.closed i{ background:var(--red); animation:none; box-shadow:none; }
+      @keyframes pulse{ 0%{ box-shadow:0 0 0 0 rgba(127,174,122,.45);} 70%{ box-shadow:0 0 0 8px rgba(127,174,122,0);} 100%{ box-shadow:0 0 0 0 rgba(127,174,122,0);} }
+      .bar{
+        display:flex; align-items:center; gap:1.4rem;
+        max-width:1280px; margin:0 auto; padding:.65rem 1.25rem;
+      }
+      .brand{ display:flex; align-items:center; gap:.8rem; text-decoration:none; flex:none; }
+      .brand .mark{
+        width:46px; height:46px; border-radius:50%; flex:none;
+        border:1.5px solid var(--gold); color:var(--gold);
+        display:grid; place-items:center;
+      }
+      .brand .mark svg{ width:24px; height:24px; }
+      .brand .name{ font-family:var(--serif); font-weight:700; font-size:1.55rem; line-height:.95; letter-spacing:.01em; }
+      .brand .name em{ display:block; font-family:var(--cond); font-style:normal; font-weight:500; font-size:.72rem; letter-spacing:.42em; text-transform:uppercase; color:var(--gold); margin-top:.28rem; }
+      nav.main{ display:flex; gap:1.6rem; margin-left:auto; }
+      nav.main a{
+        font-family:var(--cond); font-size:1.02rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase;
+        text-decoration:none; color:var(--ink-soft); padding:.55rem 0; position:relative;
+      }
+      nav.main a::after{ content:""; position:absolute; left:0; right:100%; bottom:0; height:2px; background:var(--gold); border-radius:2px; transition:right .3s ease; }
+      nav.main a:hover{ color:var(--ink); }
+      nav.main a:hover::after{ right:0; }
+      nav.main a[aria-current="page"]{ color:var(--gold); }
+      nav.main a[aria-current="page"]::after{ right:0; }
+      .head-actions{ display:flex; align-items:center; gap:.6rem; margin-left:1.4rem; }
+      .lang-toggle{ display:flex; border:1.5px solid var(--panel-line); border-radius:999px; overflow:hidden; flex:none; }
+      .lang-toggle button{
+        border:0; background:transparent; color:var(--ink-soft); cursor:pointer;
+        font-family:var(--cond); font-weight:600; font-size:.92rem; letter-spacing:.12em;
+        padding:.3rem .8rem; min-height:2.25rem; transition:background .25s, color .25s;
+      }
+      .lang-toggle button.on{ background:var(--gold); color:var(--gold-ink); }
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+        font-family:var(--cond); font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+        text-decoration:none; border-radius:999px; cursor:pointer; border:1.5px solid transparent;
+        padding:.72rem 1.5rem; font-size:1rem; min-height:2.75rem;
+        transition:transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+      }
+      .btn:active{ transform:scale(.97); }
+      .btn-gold{ background:var(--gold); color:var(--gold-ink); }
+      .btn-gold:hover{ background:var(--gold-2); }
+      .btn-ghost{ border-color:var(--panel-line); color:var(--ink); background:transparent; }
+      .btn-ghost:hover{ border-color:var(--gold); color:var(--gold); }
+      .btn-sm{ padding:.5rem 1.1rem; font-size:.92rem; min-height:2.5rem; }
+      .burger{
+        display:none; width:44px; height:44px; border-radius:50%; flex:none;
+        border:1.5px solid var(--panel-line); background:transparent; color:var(--ink); cursor:pointer;
+        place-items:center;
+      }
+      .burger svg{ width:22px; height:22px; }
+      .mobile-menu{
+        display:none; flex-direction:column; padding:.4rem 1.25rem 1rem;
+        border-top:1px solid var(--panel-line);
+      }
+      .mobile-menu.open{ display:flex; }
+      .mobile-menu a{
+        font-family:var(--cond); font-size:1.15rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase;
+        text-decoration:none; color:var(--ink-soft); padding:.65rem 0; border-bottom:1px solid var(--panel-line);
+      }
+      .mobile-menu a:last-child{ border-bottom:0; color:var(--gold); }
+      .hide-s{ }
+      @media (max-width:900px){
+        nav.main{ display:none; }
+        .burger{ display:grid; }
+        .head-actions{ margin-left:auto; }
+        .head-actions .btn{ display:none; }
+      }
+      @media (max-width:560px){
+        .hide-s{ display:none; }
+        .util{ padding:.42rem .9rem; gap:.7rem; }
+        .bar{ padding:.6rem .9rem; gap:.8rem; }
+        .brand{ gap:.55rem; }
+        .brand .mark{ width:40px; height:40px; }
+        .brand .mark svg{ width:21px; height:21px; }
+        .brand .name{ font-size:1.28rem; }
+        .brand .name em{ letter-spacing:.3em; font-size:.64rem; }
+        .head-actions{ gap:.45rem; }
+        .lang-toggle button{ padding:.3rem .58rem; }
+      }
+
+      /* ---------- Portada de la página ---------- */
+      .page-hero{ position:relative; padding:calc(var(--head-h) + 3.2rem) 0 3.4rem; overflow:hidden; }
+      .page-hero .bgimg{
+        position:absolute; inset:-12% 0; z-index:0;
+        background:url("../assets/img-a3d4b4d6.jpg") center 38%/cover no-repeat;
+        opacity:.34; will-change:transform;
+      }
+      .page-hero .shade{
+        position:absolute; inset:0; z-index:1;
+        background:linear-gradient(180deg, var(--bg) 0%, transparent 30%, transparent 62%, var(--bg) 100%);
+      }
+      .page-hero .wrap{ position:relative; z-index:2; }
+      .crumbs{
+        font-family:var(--cond); font-size:.92rem; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-faint);
+        display:flex; gap:.6rem; align-items:center; margin-bottom:1.1rem;
+      }
+      .crumbs a{ text-decoration:none; }
+      .crumbs a:hover{ color:var(--gold); }
+      .crumbs .sep{ color:var(--gold); }
+      .crumbs b{ color:var(--gold); font-weight:600; }
+      h1{
+        font-family:var(--serif); font-weight:600; font-size:clamp(2.7rem, 6.5vw, 4.6rem);
+        line-height:1.02; margin:0 0 1rem; max-width:14ch;
+      }
+      h1 em{ font-style:italic; color:var(--gold); }
+      .lede{ font-size:1.16rem; color:var(--ink-soft); max-width:56ch; margin:0; }
+      .hero-chip{
+        display:inline-flex; align-items:center; gap:.5rem; margin-top:1.4rem;
+        border:1px solid var(--panel-line); border-radius:999px; padding:.42rem 1rem;
+        font-family:var(--cond); letter-spacing:.12em; text-transform:uppercase; font-size:.92rem;
+        background:var(--panel); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+      }
+      .hero-chip i{ width:8px; height:8px; border-radius:50%; background:var(--green); flex:none; }
+      .hero-chip.closed i{ background:var(--red); }
+
+      /* ---------- Índice rápido de precios ---------- */
+      .index-band{ border-top:1px solid var(--panel-line); border-bottom:1px solid var(--panel-line); background:var(--bg-2); }
+      .index-list{ display:flex; flex-wrap:wrap; }
+      .index-list a{
+        flex:1 1 160px; text-decoration:none; padding:1rem 1.1rem 1.05rem;
+        border-right:1px solid var(--panel-line); transition:background .25s ease;
+        min-height:2.25rem;
+      }
+      .index-list a:last-child{ border-right:0; }
+      .index-list a:hover{ background:var(--panel); }
+      .index-list .n{ display:block; font-family:var(--cond); font-size:.8rem; letter-spacing:.3em; color:var(--gold); margin-bottom:.3rem; }
+      .index-list .s{ display:block; font-family:var(--serif); font-weight:600; font-size:1.22rem; line-height:1.1; }
+      .index-list .p{ display:block; margin-top:.35rem; font-family:var(--cond); letter-spacing:.1em; color:var(--ink-soft); font-size:.95rem; }
+      .index-list .p b{ color:var(--ink); font-size:1.05rem; }
+      @media (max-width:700px){
+        .index-list a{ flex:1 1 45%; border-bottom:1px solid var(--panel-line); }
+      }
+
+      /* ---------- Servicios ---------- */
+      .svc{
+        display:grid; grid-template-columns:1fr 1.08fr; gap:3rem; align-items:center;
+        padding:4.2rem 0; border-bottom:1px solid var(--panel-line);
+        scroll-margin-top:calc(var(--head-h) + 12px);
+      }
+      .svc:last-of-type{ border-bottom:0; }
+      .svc.flip .svc-media{ order:2; }
+      .svc-media{ position:relative; }
+      .svc-media .frame{
+        border-radius:20px; overflow:hidden; box-shadow:var(--shadow);
+        aspect-ratio:4/3.1;
+      }
+      .svc-media img{ width:100%; height:100%; object-fit:cover; transform:scale(1.06); transition:transform 1.4s cubic-bezier(.2,.7,.2,1); }
+      .svc.in .svc-media img{ transform:scale(1); }
+      .svc-media .price-tag{
+        position:absolute; left:1.1rem; bottom:1.1rem;
+        background:var(--gold); color:var(--gold-ink); border-radius:14px;
+        padding:.55rem 1rem .5rem; box-shadow:0 14px 30px rgba(0,0,0,.35);
+        display:flex; align-items:baseline; gap:.55rem;
+      }
+      .price-tag .amt{ font-family:var(--serif); font-weight:700; font-size:1.7rem; line-height:1; }
+      .price-tag .dur{ font-family:var(--cond); font-weight:600; letter-spacing:.12em; text-transform:uppercase; font-size:.85rem; }
+      .svc-no{
+        font-family:var(--cond); letter-spacing:.34em; color:var(--gold);
+        font-size:.95rem; margin-bottom:.7rem; display:flex; align-items:center; gap:.9rem;
+      }
+      .svc-no::after{ content:""; height:1px; width:52px; background:var(--gold); opacity:.55; }
+      .svc h2{ font-family:var(--serif); font-weight:600; font-size:clamp(2rem, 4vw, 2.9rem); line-height:1.05; margin:0 0 .55rem; }
+      .svc .short{ font-family:var(--serif); font-style:italic; font-size:1.28rem; color:var(--gold); margin:0 0 1.1rem; }
+      .svc .body p{ color:var(--ink-soft); margin:0 0 .9rem; max-width:52ch; }
+      .incl-h{
+        font-family:var(--cond); font-weight:600; letter-spacing:.22em; text-transform:uppercase;
+        font-size:.88rem; color:var(--ink-faint); margin:1.4rem 0 .6rem;
+      }
+      .incl{ list-style:none; margin:0 0 1.7rem; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:.45rem 1.4rem; }
+      .incl li{ display:flex; gap:.6rem; align-items:flex-start; color:var(--ink-soft); font-size:.99rem; }
+      .incl li svg{ width:17px; height:17px; flex:none; margin-top:.22rem; color:var(--gold); }
+      .svc-actions{ display:flex; flex-wrap:wrap; gap:.7rem; align-items:center; }
+      .svc-actions .alt{ font-size:.95rem; color:var(--ink-faint); }
+      .svc-actions .alt a{ color:var(--gold); text-decoration:none; border-bottom:1px dotted var(--gold); padding:.2rem 0; }
+      @media (max-width:860px){
+        .svc{ grid-template-columns:1fr; gap:1.7rem; padding:3rem 0; }
+        .svc.flip .svc-media{ order:0; }
+        .incl{ grid-template-columns:1fr; }
+      }
+
+      /* ---------- Cierre / visita ---------- */
+      .closing{ background:var(--bg-2); border-top:1px solid var(--panel-line); padding:4rem 0 4.4rem; }
+      .closing-grid{ display:grid; grid-template-columns:1.15fr .85fr; gap:3rem; }
+      .closing h2{ font-family:var(--serif); font-weight:600; font-size:clamp(2rem,4vw,2.8rem); margin:0 0 .8rem; line-height:1.05; }
+      .closing h2 em{ font-style:italic; color:var(--gold); }
+      .closing p{ color:var(--ink-soft); max-width:48ch; margin:0 0 1.6rem; }
+      .hours{ border:1px solid var(--panel-line); border-radius:18px; padding:1.3rem 1.4rem; background:var(--panel); }
+      .hours h3{ font-family:var(--cond); letter-spacing:.22em; text-transform:uppercase; font-size:.95rem; margin:0 0 .8rem; color:var(--gold); font-weight:600; }
+      .hours table{ width:100%; border-collapse:collapse; font-size:.99rem; }
+      .hours td{ padding:.42rem 0; color:var(--ink-soft); border-bottom:1px dashed var(--panel-line); }
+      .hours tr:last-child td{ border-bottom:0; }
+      .hours td:last-child{ text-align:right; font-family:var(--cond); letter-spacing:.08em; color:var(--ink); }
+      .hours tr.today td{ color:var(--gold); font-weight:600; }
+      .hours tr.today td:last-child{ color:var(--gold); }
+      .hours .addr{ margin-top:1rem; padding-top:1rem; border-top:1px solid var(--panel-line); color:var(--ink-soft); font-size:.97rem; }
+      .hours .addr a{ color:var(--gold); text-decoration:none; }
+      @media (max-width:860px){ .closing-grid{ grid-template-columns:1fr; gap:2rem; } }
+
+      /* ---------- Pie ---------- */
+      footer{ border-top:1px solid var(--panel-line); padding:2.6rem 0 2.2rem; }
+      .foot-grid{ display:flex; flex-wrap:wrap; gap:2rem; justify-content:space-between; align-items:flex-start; }
+      .foot-brand{ font-family:var(--serif); font-weight:700; font-size:1.6rem; line-height:1; }
+      .foot-brand em{ display:block; font-family:var(--cond); font-style:normal; font-weight:500; font-size:.7rem; letter-spacing:.42em; text-transform:uppercase; color:var(--gold); margin-top:.35rem; }
+      footer p{ color:var(--ink-faint); max-width:38ch; margin:.8rem 0 0; font-size:.97rem; }
+      .foot-links{ display:flex; flex-direction:column; gap:.35rem; }
+      .foot-links a{ text-decoration:none; color:var(--ink-soft); padding:.35rem 0; font-family:var(--cond); letter-spacing:.16em; text-transform:uppercase; font-size:.95rem; }
+      .foot-links a:hover{ color:var(--gold); }
+      .foot-base{ margin-top:2.2rem; padding-top:1.2rem; border-top:1px solid var(--panel-line); display:flex; flex-wrap:wrap; gap:.6rem 1.6rem; color:var(--ink-faint); font-size:.9rem; }
+      .foot-base a{ color:var(--ink-soft); text-decoration:none; }
+
+      .wa-float{
+        position:fixed; right:1.1rem; bottom:calc(1.1rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        width:58px; height:58px; border-radius:50%; z-index:55;
+        background:#25d366; color:#fff; display:grid; place-items:center;
+        box-shadow:0 16px 34px rgba(0,0,0,.4); transition:transform .25s ease;
+      }
+      .wa-float:hover{ transform:translateY(-3px); }
+      .wa-float svg{ width:29px; height:29px; }
+
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        .svc-media img{ transform:none; transition:none; }
+        .status i{ animation:none; }
+        .page-hero .bgimg{ transform:none !important; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= BARRA FIJA ================= -->
+    <header class="site-head" id="siteHead">
+      <div class="util">
+        <span class="status" id="utilStatus"><i></i><span data-i18n="status.loading">…</span></span>
+        <span class="hide-s"><span class="dot-sep">◆</span>&nbsp; <span data-i18n="util.hours">Lun a Sáb 9–8 · Dom 10–3</span></span>
+        <span class="spacer"></span>
+        <span class="hide-s">1234 Main Street, Indianapolis, IN</span>
+        <a href="tel:+13175550148">(317) 555-0148</a>
+      </div>
+      <div class="bar">
+        <a class="brand" href="../" aria-label="Corte Fino Barbería">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.8 20 19M8.2 16.2 20 5"/></svg>
+          </span>
+          <span class="name">Corte Fino<em>Barbería · Est. 2016</em></span>
+        </a>
+        <nav class="main" aria-label="Principal">
+          <a href="../" data-i18n="nav.home">Inicio</a>
+          <a href="./" aria-current="page" data-i18n="nav.services">Servicios</a>
+          <a href="../barberos/" data-i18n="nav.barbers">Barberos</a>
+          <a href="../galeria/" data-i18n="nav.gallery">Galería</a>
+          <a href="../blog/" data-i18n="nav.blog">Blog</a>
+          <a href="../contacto/" data-i18n="nav.visit">Visítanos</a>
+        </nav>
+        <div class="head-actions">
+          <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+            <button type="button" id="langEs" class="on">ES</button>
+            <button type="button" id="langEn">EN</button>
+          </div>
+          <a class="btn btn-gold btn-sm" href="../reservar/" data-i18n="nav.book">Reservar cita</a>
+          <button class="burger" id="burger" type="button" aria-label="Menú" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-menu" id="mobileMenu" aria-label="Móvil">
+        <a href="../" data-i18n="nav.home">Inicio</a>
+        <a href="./" data-i18n="nav.services">Servicios</a>
+        <a href="../barberos/" data-i18n="nav.barbers">Barberos</a>
+        <a href="../galeria/" data-i18n="nav.gallery">Galería</a>
+        <a href="../blog/" data-i18n="nav.blog">Blog</a>
+        <a href="../contacto/" data-i18n="nav.visit">Visítanos</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="bgimg" id="heroBg" style="background-image:url('../assets/img-05e49f6c.jpg')" aria-hidden="true"></div>
+        <div class="shade" aria-hidden="true"></div>
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Ruta">
+            <a href="../" data-i18n="nav.home">Inicio</a>
+            <span class="sep">◆</span>
+            <a href="./" data-i18n="nav.services">Servicios</a>
+            <span class="sep">◆</span>
+            <b id="crumbName">Afeitado clásico</b>
+          </nav>
+          <h1 id="dtTitle">Afeitado clásico</h1>
+          <p class="lede" id="dtShort">Navaja, toalla caliente y calma. El ritual completo.</p>
+          <div class="hero-chip" id="heroChip"><i></i><span>…</span></div>
+        </div>
+      </section>
+
+      <div class="wrap" id="svcList"></div>
+
+      <div class="index-band">
+        <div class="wrap" style="padding:0;">
+          <div class="index-list" id="relList"></div>
+        </div>
+      </div>
+
+      <!-- ================= CIERRE / VISÍTANOS ================= -->
+      <section class="closing" id="visitanos" style="scroll-margin-top:calc(var(--head-h) + 12px);">
+        <div class="wrap closing-grid">
+          <div>
+            <h2 data-i18n-html="close.title">¿Ya sabes <em>qué quieres?</em></h2>
+            <p data-i18n="close.text">Reserva por WhatsApp en un minuto: dinos el servicio, el día y la hora que prefieres. También aceptamos clientes sin cita según disponibilidad — si la silla está libre, es tuya.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:.7rem;">
+              <a class="btn btn-gold" href="https://wa.me/13175550148?text=Hola%20Corte%20Fino%2C%20quiero%20reservar%20una%20cita." target="_blank" rel="noopener" data-i18n="close.cta1">Reservar por WhatsApp</a>
+              <a class="btn btn-ghost" href="tel:+13175550148" data-i18n="close.cta2">Llamar · (317) 555-0148</a>
+            </div>
+          </div>
+          <div class="hours">
+            <h3 data-i18n="close.hours">Horario</h3>
+            <table id="hoursTable" aria-label="Horario semanal"></table>
+            <div class="addr">
+              <b>1234 Main Street</b>, Indianapolis, IN 46201 ·
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=1234+Main+Street+Indianapolis+IN" target="_blank" rel="noopener" data-i18n="close.dir">Cómo llegar</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= PIE ================= -->
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <div class="foot-brand">Corte Fino<em>Barbería · Est. 2016</em></div>
+            <p data-i18n="foot.about">Barbería clásica en Indianapolis. Cortes, fades y barba con toalla caliente, sin prisa y con cita o sin ella.</p>
+          </div>
+          <nav class="foot-links" aria-label="Pie">
+            <a href="../" data-i18n="nav.home">Inicio</a>
+            <a href="./" data-i18n="nav.services">Servicios</a>
+            <a href="../blog/" data-i18n="nav.blog">Blog</a>
+            <a href="../contacto/" data-i18n="nav.visit">Visítanos</a>
+          </nav>
+        </div>
+        <div class="foot-base">
+          <span>© 2026 Corte Fino Barbería.</span>
+          <span>1234 Main Street, Indianapolis, IN 46201</span>
+          <a href="tel:+13175550148">(317) 555-0148</a>
+        </div>
+      </div>
+    </footer>
+
+    <a class="wa-float" href="https://wa.me/13175550148?text=Hola%20Corte%20Fino%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.3.8-1.7 1.6-2.4 1.6-.6.1-1.4.2-4.7-1-4-1.6-6.5-5.6-6.7-5.9-.2-.3-1.6-2.1-1.6-4s.9-2.8 1.3-3.2c.3-.4.7-.5 1-.5h.7c.2 0 .5 0 .8.6l1 2.4c.1.2.1.4 0 .7l-.4.7-.5.5c-.2.2-.3.4-.1.7.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.4 1.1c.3.2.5.3.6.5 0 .1 0 .4-.3.9Z" transform="translate(0.5,0) scale(0.94)"/></svg>
+    </a>
+
+    <script>
+      "use strict";
+      var LANG = "es";
+      var WA = "13175550148";
+
+      /* ============ TEXTOS DE INTERFAZ ============ */
+      var T = {
+        es: {
+          "status.loading": "Cargando horario…",
+          "util.hours": "Lun a Sáb 9–8 · Dom 10–3",
+          "nav.home": "Inicio", "nav.services": "Servicios", "nav.barbers": "Barberos",
+          "nav.gallery": "Galería", "nav.blog": "Blog", "nav.visit": "Visítanos", "nav.book": "Reservar cita",
+          "page.title": "Servicios <em>&amp; precios</em>",
+          "page.lede": "Los seis servicios de la casa, completos: qué es, qué incluye, cuánto dura y cuánto cuesta. Sin sorpresas en la caja — el precio que ves es el que pagas.",
+          "svc.includes": "Qué incluye",
+          "svc.book": "Reservar este servicio",
+          "svc.call": "o llama al (317) 555-0148",
+          "svc.mins": "min",
+          "open.now": "Abierto ahora", "closes.at": "cierra a las",
+          "closed.now": "Cerrado ahora", "opens.at": "abre",
+          "today": "hoy", "tomorrow": "mañana",
+          "close.title": "¿Ya sabes <em>qué quieres?</em>",
+          "close.text": "Reserva por WhatsApp en un minuto: dinos el servicio, el día y la hora que prefieres. También aceptamos clientes sin cita según disponibilidad — si la silla está libre, es tuya.",
+          "close.cta1": "Reservar por WhatsApp", "close.cta2": "Llamar · (317) 555-0148",
+          "close.hours": "Horario", "close.dir": "Cómo llegar",
+          "foot.about": "Barbería clásica en Indianapolis. Cortes, fades y barba con toalla caliente, sin prisa y con cita o sin ella.",
+          "doc.title": "Servicios y precios — Corte Fino Barbería · Indianapolis"
+        },
+        en: {
+          "status.loading": "Loading hours…",
+          "util.hours": "Mon–Sat 9–8 · Sun 10–3",
+          "nav.home": "Home", "nav.services": "Services", "nav.barbers": "Barbers",
+          "nav.gallery": "Gallery", "nav.blog": "Blog", "nav.visit": "Visit us", "nav.book": "Book now",
+          "page.title": "Services <em>&amp; prices</em>",
+          "page.lede": "All six house services, in full: what it is, what's included, how long it takes and what it costs. No surprises at the register — the price you see is the price you pay.",
+          "svc.includes": "What's included",
+          "svc.book": "Book this service",
+          "svc.call": "or call (317) 555-0148",
+          "svc.mins": "min",
+          "open.now": "Open now", "closes.at": "closes at",
+          "closed.now": "Closed now", "opens.at": "opens",
+          "today": "today", "tomorrow": "tomorrow",
+          "close.title": "Know <em>what you want?</em>",
+          "close.text": "Book on WhatsApp in a minute: tell us the service, day and time you prefer. Walk-ins are welcome when a chair is free — if it's open, it's yours.",
+          "close.cta1": "Book on WhatsApp", "close.cta2": "Call · (317) 555-0148",
+          "close.hours": "Hours", "close.dir": "Get directions",
+          "foot.about": "Classic barbershop in Indianapolis. Cuts, fades and hot-towel beard work, unhurried — by appointment or walk-in.",
+          "doc.title": "Services & prices — Corte Fino Barbería · Indianapolis"
+        }
+      };
+      function t(k){ return (T[LANG] && T[LANG][k]) || T.es[k] || k; }
+
+      /* ============ DATOS: LOS 6 SERVICIOS (mismos que la demo Pro) ============ */
+      var SERVICES = [
+        { id:"clasico", price:30, mins:45, img:"../assets/img-873146b7.jpg",
+          alt:{es:"Barbero de Corte Fino trabajando un corte clásico con tijera", en:"Corte Fino barber working on a classic scissor cut"},
+          name:{es:"Corte clásico", en:"Classic cut"},
+          short:{es:"Máquina y tijera, con el acabado de siempre.", en:"Clippers and shears, finished the traditional way."},
+          body:{es:["El corte de toda la vida, hecho con calma: máquina y tijera, contornos limpios y el peinado final con producto según tu tipo de cabello.","Es el servicio ideal si buscas un look limpio que crece bien y se mantiene fácil entre visitas. Antes de empezar, el barbero te pregunta cómo lo llevas normalmente y te sugiere ajustes según tu remolino y tu rutina."],
+                en:["The timeless cut, done unhurried: clippers and shears, clean edges and a final style with product matched to your hair type.","It's the right pick if you want a clean look that grows out well and stays easy between visits. Before starting, your barber asks how you usually wear it and suggests tweaks for your cowlicks and routine."]},
+          incl:{es:["Consulta rápida de estilo","Corte a máquina y tijera","Contornos y patillas a navaja","Peinado final con producto"],
+                en:["Quick style consult","Clipper and shear cut","Razor-finished edges and sideburns","Final style with product"]} },
+        { id:"fade", price:35, mins:50, img:"../assets/img-ead92680.webp",
+          alt:{es:"Degradado difuminado a mano, sin líneas visibles", en:"Hand-blended fade with no visible lines"},
+          name:{es:"Fade / degradado", en:"Fade"},
+          short:{es:"Degradado bajo, medio o alto, difuminado a mano.", en:"Low, mid or high fade, blended by hand."},
+          body:{es:["El degradado se trabaja por capas y se difumina a mano hasta que no se vea ninguna línea. Bajo, medio, alto o skin fade: tú eliges la altura y nosotros cuidamos la transición.","Incluye la raya lateral marcada si la quieres, y el acabado de contornos a navaja para que el fade se vea fresco más días."],
+                en:["The fade is built in layers and blended by hand until no line shows. Low, mid, high or skin fade: you pick the height, we take care of the transition.","A hard part is included if you want one, plus razor-finished edges so the fade stays fresh longer."]},
+          incl:{es:["Fade bajo, medio, alto o skin","Difuminado a mano, sin líneas","Raya lateral si la pides","Contornos a navaja"],
+                en:["Low, mid, high or skin fade","Hand-blended, no visible lines","Hard part on request","Razor-finished edges"]} },
+        { id:"completo", price:50, mins:75, img:"../assets/img-64e630ac.jpg",
+          alt:{es:"Arreglo de barba con toalla caliente y navaja", en:"Beard shaping with hot towel and straight razor"},
+          name:{es:"Corte + barba", en:"Cut + beard"},
+          short:{es:"El servicio completo: corte o fade más arreglo de barba.", en:"The full service: cut or fade plus beard work."},
+          body:{es:["Nuestro servicio favorito de la casa: corte o fade completo y arreglo de barba con toalla caliente, navaja y aceite final. Sales renovado en una sola visita.","La toalla caliente abre el poro y suaviza la barba antes de perfilar, así la navaja pasa sin irritar y el acabado dura más."],
+                en:["Our house favorite: a full cut or fade plus beard shaping with a hot towel, straight razor and finishing oil. You leave renewed in a single visit.","The hot towel opens the pores and softens the beard before edging, so the razor glides without irritation and the finish lasts longer."]},
+          incl:{es:["Corte clásico o fade a elegir","Toalla caliente","Perfilado de barba a navaja","Aceite y bálsamo final"],
+                en:["Classic cut or fade, your choice","Hot towel","Straight-razor beard shaping","Finishing oil and balm"]} },
+        { id:"afeitado", price:30, mins:40, img:"../assets/img-05e49f6c.jpg",
+          alt:{es:"Navaja, brocha y herramientas clásicas de barbería", en:"Straight razor, brush and classic barber tools"},
+          name:{es:"Afeitado clásico", en:"Classic shave"},
+          short:{es:"Navaja, toalla caliente y calma. El ritual completo.", en:"Straight razor, hot towel and calm. The full ritual."},
+          body:{es:["Afeitado a navaja como se hacía antes: toalla caliente, espuma batida a brocha, dos pasadas y toalla fría para cerrar. Cuarenta minutos de pausa en mitad del día.","Si tu piel se irrita con la máquina, este es tu servicio: la navaja bien preparada irrita menos y deja el acabado más cerrado."],
+                en:["A straight-razor shave the old way: hot towel, brush-lathered foam, two passes and a cold towel to finish. Forty minutes of pause in the middle of your day.","If your skin gets irritated by electric razors, this is your service: a well-prepped blade irritates less and leaves a closer finish."]},
+          incl:{es:["Toalla caliente y preparación de la piel","Espuma batida a brocha","Dos pasadas a navaja","Toalla fría y bálsamo"],
+                en:["Hot towel and skin prep","Brush-lathered foam","Two straight-razor passes","Cold towel and balm"]} },
+        { id:"ninos", price:25, mins:40, img:"../assets/img-d07ab820.webp",
+          alt:{es:"Niño recibiendo su corte con calma en la barbería", en:"Kid getting an unhurried haircut at the barbershop"},
+          name:{es:"Corte para niños", en:"Kids' cut"},
+          short:{es:"Para niños hasta 12 años, con paciencia y sin prisas.", en:"For kids up to 12, patient and unhurried."},
+          body:{es:["Los primeros cortes marcan cómo un niño vive la barbería. Aquí no hay prisa: puede mirar, preguntar y acostumbrarse al sonido de la máquina antes de empezar.","Trabajamos con niños desde los 2 años. Si es su primer corte, guarda un mechón de recuerdo sin costo."],
+                en:["First haircuts shape how a kid feels about the barbershop. Here there's no rush: they can watch, ask questions and get used to the clipper sound before we start.","We cut for kids from age 2. If it's their very first cut, we'll save a keepsake lock at no charge."]},
+          incl:{es:["Barberos con paciencia comprobada","Sin prisa: el niño marca el ritmo","Mechón de recuerdo en el primer corte","Peinado sencillo incluido"],
+                en:["Patient, kid-tested barbers","No rush: the child sets the pace","Keepsake lock on a first cut","Simple style included"]} },
+        { id:"diseno", price:15, mins:20, img:"../assets/img-187cb93f.jpg",
+          alt:{es:"Fade alto con diseño y raya lateral marcada", en:"High fade with design and a hard part"},
+          name:{es:"Diseño y líneas", en:"Designs & lines"},
+          short:{es:"Líneas, figuras y freestyle a navaja y máquina.", en:"Lines, shapes and freestyle with razor and clippers."},
+          body:{es:["Líneas limpias, figuras y diseños freestyle hechos a navaja y máquina de detalle. Trae una foto de referencia o describe la idea y la dibujamos contigo antes de empezar.","El diseño se ve mejor sobre un fade fresco: si vienes solo por el diseño, revisamos el largo y te decimos con honestidad cómo va a quedar."],
+                en:["Clean lines, shapes and freestyle designs done with a razor and detail trimmers. Bring a reference photo or describe the idea and we'll sketch it with you before starting.","Designs look best over a fresh fade: if you come in just for the design, we'll check the length and honestly tell you how it will turn out."]},
+          incl:{es:["Diseño a navaja y máquina de detalle","Foto de referencia bienvenida","Retoque de líneas incluido","Precio según complejidad, acordado antes"],
+                en:["Razor and detail-trimmer design","Reference photos welcome","Line touch-up included","Price by complexity, agreed upfront"]} }
+      ];
+
+      var HOURS = {0:[10,15],1:[9,20],2:[9,20],3:[9,20],4:[9,20],5:[9,20],6:[9,20]};
+      var DAYS = {
+        es:["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],
+        en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]
+      };
+      var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+      function $(s){ return document.querySelector(s); }
+      function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+      function waLink(s){
+        var msg = LANG === "es"
+          ? "Hola Corte Fino, quiero reservar:\n• Servicio: " + s.name.es + " ($" + s.price + ")\n¡Gracias!"
+          : "Hi Corte Fino, I'd like to book:\n• Service: " + s.name.en + " ($" + s.price + ")\nThanks!";
+        return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+      }
+
+      /* ============ RENDER: ÍNDICE + SERVICIOS ============ */
+      var CURRENT = "afeitado";
+      var SVC_PAGE = {clasico:"corte-clasico",fade:"fade",completo:"corte-y-barba",afeitado:"afeitado",ninos:"ninos",diseno:"diseno"};
+      function renderServices(){
+        var s = null, si = 0;
+        SERVICES.forEach(function(x, i){ if (x.id === CURRENT){ s = x; si = i; } });
+        if (!s) return;
+        var num = ("0" + (si + 1)).slice(-2);
+        var body = s.body[LANG].map(function(p){ return "<p>" + esc(p) + "</p>"; }).join("");
+        var incl = s.incl[LANG].map(function(x){ return "<li>" + CHECK + "<span>" + esc(x) + "</span></li>"; }).join("");
+        $("#svcList").innerHTML =
+          '<section class="svc" id="' + s.id + '">' +
+          '<div class="svc-media"><div class="frame"><img src="' + s.img + '" alt="' + esc(s.alt[LANG]) + '" /></div>' +
+          '<div class="price-tag"><span class="amt">$' + s.price + '</span><span class="dur">' + s.mins + ' ' + t("svc.mins") + '</span></div></div>' +
+          '<div class="svc-info"><div class="svc-no">' + num + ' / 06</div>' +
+          '<h2>' + esc(s.name[LANG]) + '</h2>' +
+          '<p class="short">' + esc(s.short[LANG]) + '</p>' +
+          '<div class="body">' + body + '</div>' +
+          '<div class="incl-h">' + t("svc.includes") + '</div>' +
+          '<ul class="incl">' + incl + '</ul>' +
+          '<div class="svc-actions"><a class="btn btn-gold" href="' + waLink(s) + '" target="_blank" rel="noopener">' + t("svc.book") + '</a>' +
+          '<span class="alt"><a href="tel:+13175550148">' + t("svc.call") + '</a></span></div>' +
+          '</div></section>';
+        $("#relList").innerHTML = SERVICES.filter(function(x){ return x.id !== CURRENT; }).map(function(x){
+          var n2 = ("0" + (SERVICES.indexOf(x) + 1)).slice(-2);
+          return '<a href="' + SVC_PAGE[x.id] + '.html"><span class="n">' + n2 + '</span>' +
+                 '<span class="s">' + esc(x.name[LANG]) + '</span>' +
+                 '<span class="p"><b>$' + x.price + '</b> · ' + x.mins + ' ' + t("svc.mins") + '</span></a>';
+        }).join("");
+        document.title = s.name[LANG] + " — Corte Fino Barbería · Indianapolis";
+        $("#dtTitle").textContent = s.name[LANG];
+        $("#dtShort").textContent = s.short[LANG];
+        $("#crumbName").textContent = s.name[LANG];
+        observeSvcs();
+      }
+
+      /* ============ HORARIO ============ */
+      function indyNow(){
+        try {
+          var parts = new Intl.DateTimeFormat("en-US", { timeZone:"America/Indiana/Indianapolis", weekday:"short", hour:"numeric", minute:"numeric", hour12:false }).formatToParts(new Date());
+          var o = {};
+          parts.forEach(function(p){ o[p.type] = p.value; });
+          var dayMap = { Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6 };
+          return { day: dayMap[o.weekday], hour: parseInt(o.hour, 10) % 24, min: parseInt(o.minute, 10) };
+        } catch(e) {
+          var d = new Date();
+          return { day: d.getDay(), hour: d.getHours(), min: d.getMinutes() };
+        }
+      }
+      function fmtHour(h){
+        if (LANG === "es") return h + ":00";
+        var ap = h >= 12 ? "PM" : "AM", hh = h % 12; if (hh === 0) hh = 12;
+        return hh + " " + ap;
+      }
+      function fmtRange(h){
+        if (LANG === "es") return h[0] + ":00 – " + h[1] + ":00";
+        return fmtHour(h[0]) + " – " + fmtHour(h[1]);
+      }
+      function statusInfo(){
+        var n = indyNow(), h = HOURS[n.day], cur = n.hour + n.min / 60;
+        if (cur >= h[0] && cur < h[1]) return { open:true, text: t("open.now") + " · " + t("closes.at") + " " + fmtHour(h[1]) };
+        for (var i = 0; i < 8; i++){
+          var d = (n.day + i) % 7, hh = HOURS[d];
+          if (i === 0 && cur >= hh[0]) continue;
+          var when = i === 0 ? t("today") : (i === 1 ? t("tomorrow") : DAYS[LANG][d]);
+          return { open:false, text: t("closed.now") + " · " + t("opens.at") + " " + when + " " + fmtHour(hh[0]) };
+        }
+        return { open:false, text: t("closed.now") };
+      }
+      function renderStatus(){
+        var s = statusInfo();
+        var u = $("#utilStatus");
+        u.classList.toggle("closed", !s.open);
+        u.querySelector("span").textContent = s.text;
+        var chip = $("#heroChip");
+        chip.classList.toggle("closed", !s.open);
+        chip.querySelector("span").textContent = s.text + " · 1234 Main Street";
+      }
+      function renderHours(){
+        var today = indyNow().day, rows = "";
+        for (var i = 1; i <= 7; i++){
+          var d = i % 7;
+          rows += '<tr' + (d === today ? ' class="today"' : "") + '><td>' + DAYS[LANG][d] + '</td><td>' + fmtRange(HOURS[d]) + '</td></tr>';
+        }
+        $("#hoursTable").innerHTML = rows;
+      }
+
+      /* ============ IDIOMA ============ */
+      function applyLang(){
+        document.documentElement.lang = LANG;
+        document.title = t("doc.title");
+        document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+        document.querySelectorAll("[data-i18n-html]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+        $("#langEs").classList.toggle("on", LANG === "es");
+        $("#langEn").classList.toggle("on", LANG === "en");
+        renderServices();
+        renderStatus();
+        renderHours();
+      }
+      $("#langEs").addEventListener("click", function(){ if (LANG !== "es"){ LANG = "es"; applyLang(); } });
+      $("#langEn").addEventListener("click", function(){ if (LANG !== "en"){ LANG = "en"; applyLang(); } });
+
+      /* ============ BARRA FIJA / MENÚ / PARALLAX / REVEAL ============ */
+      var head = $("#siteHead");
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.addEventListener("scroll", function(){
+        head.classList.toggle("scrolled", window.scrollY > 8);
+        if (!reduced){
+          var bg = $("#heroBg");
+          if (bg && window.scrollY < 700) bg.style.transform = "translateY(" + (window.scrollY * 0.18) + "px)";
+        }
+      }, { passive:true });
+
+      var burger = $("#burger"), mobileMenu = $("#mobileMenu");
+      burger.addEventListener("click", function(){
+        var open = mobileMenu.classList.toggle("open");
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      mobileMenu.querySelectorAll("a").forEach(function(a){
+        a.addEventListener("click", function(){ mobileMenu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); });
+      });
+
+      var io = null;
+      function observeSvcs(){
+        var els = document.querySelectorAll(".svc:not(.in)");
+        if (!("IntersectionObserver" in window) || reduced){ els.forEach(function(el){ el.classList.add("in"); }); return; }
+        if (!io){
+          io = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+          }, { threshold: 0.12 });
+        }
+        els.forEach(function(el){ io.observe(el); });
+      }
+
+      applyLang();
+      setInterval(renderStatus, 60000);
+    </script>
+  </body>
+</html>

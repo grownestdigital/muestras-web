@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Reservar cita — Corte Fino Barbería · Indianapolis</title>
+    <meta name="description" content="Reserva tu cita en Corte Fino Barbería, Indianapolis: elige servicio, barbero, día y hora, y confirma por WhatsApp en un minuto. Sin registros ni pagos por adelantado." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Barlow+Condensed:wght@500;600&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root{
+        --bg:#0c120e;
+        --bg-2:#111a14;
+        --bg-3:#182219;
+        --panel:rgba(240,231,211,.045);
+        --panel-line:rgba(240,231,211,.14);
+        --ink:#f0e7d3;
+        --ink-soft:rgba(240,231,211,.72);
+        --ink-faint:rgba(240,231,211,.48);
+        --gold:#d9a441;
+        --gold-2:#b9822e;
+        --gold-ink:#1a1408;
+        --green:#7fae7a;
+        --red:#e0684f;
+        --head-bg:rgba(12,18,14,.78);
+        --shadow:0 24px 60px rgba(0,0,0,.45);
+        --serif:"Cormorant Garamond",Georgia,serif;
+        --cond:"Barlow Condensed","Arial Narrow",sans-serif;
+        --sans:"Barlow",system-ui,sans-serif;
+        --head-h:118px;
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:var(--sans); font-size:17px; line-height:1.55;
+        -webkit-font-smoothing:antialiased; overflow-x:hidden;
+      }
+      img{ display:block; max-width:100%; }
+      a{ color:inherit; }
+      ::selection{ background:var(--gold); color:var(--gold-ink); }
+      .wrap{ max-width:1180px; margin:0 auto; padding:0 1.25rem; }
+
+      /* ---------- Barra fija de cristal ---------- */
+      .site-head{
+        position:fixed; inset:0 0 auto 0; z-index:60;
+        background:var(--head-bg);
+        -webkit-backdrop-filter:blur(14px) saturate(1.3);
+        backdrop-filter:blur(14px) saturate(1.3);
+        border-bottom:1px solid transparent;
+        transition:border-color .35s ease, box-shadow .35s ease;
+      }
+      .site-head.scrolled{ border-bottom-color:var(--panel-line); box-shadow:0 12px 34px rgba(0,0,0,.28); }
+      .util{
+        display:flex; align-items:center; gap:1.1rem;
+        max-width:1280px; margin:0 auto; padding:.42rem 1.25rem;
+        font-family:var(--cond); font-size:.86rem; letter-spacing:.14em; text-transform:uppercase;
+        color:var(--ink-soft); border-bottom:1px solid var(--panel-line);
+        overflow:hidden; white-space:nowrap;
+      }
+      .util .dot-sep{ color:var(--gold); }
+      .util .spacer{ flex:1; }
+      .util .status{ min-width:0; }
+      .util .status span{ overflow:hidden; text-overflow:ellipsis; }
+      .util a{ text-decoration:none; padding:.2rem 0; flex:none; }
+      .util a:hover{ color:var(--gold); }
+      .status{ display:inline-flex; align-items:center; gap:.45rem; font-weight:600; }
+      .status i{ width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 0 rgba(127,174,122,.5); animation:pulse 2.4s infinite; flex:none; }
+      .status.closed i{ background:var(--red); animation:none; box-shadow:none; }
+      @keyframes pulse{ 0%{ box-shadow:0 0 0 0 rgba(127,174,122,.45);} 70%{ box-shadow:0 0 0 8px rgba(127,174,122,0);} 100%{ box-shadow:0 0 0 0 rgba(127,174,122,0);} }
+      .bar{
+        display:flex; align-items:center; gap:1.4rem;
+        max-width:1280px; margin:0 auto; padding:.65rem 1.25rem;
+      }
+      .brand{ display:flex; align-items:center; gap:.8rem; text-decoration:none; flex:none; }
+      .brand .mark{
+        width:46px; height:46px; border-radius:50%; flex:none;
+        border:1.5px solid var(--gold); color:var(--gold);
+        display:grid; place-items:center;
+      }
+      .brand .mark svg{ width:24px; height:24px; }
+      .brand .name{ font-family:var(--serif); font-weight:700; font-size:1.55rem; line-height:.95; letter-spacing:.01em; }
+      .brand .name em{ display:block; font-family:var(--cond); font-style:normal; font-weight:500; font-size:.72rem; letter-spacing:.42em; text-transform:uppercase; color:var(--gold); margin-top:.28rem; }
+      nav.main{ display:flex; gap:1.6rem; margin-left:auto; }
+      nav.main a{
+        font-family:var(--cond); font-size:1.02rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase;
+        text-decoration:none; color:var(--ink-soft); padding:.55rem 0; position:relative;
+      }
+      nav.main a::after{ content:""; position:absolute; left:0; right:100%; bottom:0; height:2px; background:var(--gold); border-radius:2px; transition:right .3s ease; }
+      nav.main a:hover{ color:var(--ink); }
+      nav.main a:hover::after{ right:0; }
+      nav.main a[aria-current="page"]{ color:var(--gold); }
+      nav.main a[aria-current="page"]::after{ right:0; }
+      .head-actions{ display:flex; align-items:center; gap:.6rem; margin-left:1.4rem; }
+      .lang-toggle{ display:flex; border:1.5px solid var(--panel-line); border-radius:999px; overflow:hidden; flex:none; }
+      .lang-toggle button{
+        border:0; background:transparent; color:var(--ink-soft); cursor:pointer;
+        font-family:var(--cond); font-weight:600; font-size:.92rem; letter-spacing:.12em;
+        padding:.3rem .8rem; min-height:2.25rem; transition:background .25s, color .25s;
+      }
+      .lang-toggle button.on{ background:var(--gold); color:var(--gold-ink); }
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+        font-family:var(--cond); font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+        text-decoration:none; border-radius:999px; cursor:pointer; border:1.5px solid transparent;
+        padding:.72rem 1.5rem; font-size:1rem; min-height:2.75rem;
+        transition:transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+      }
+      .btn:active{ transform:scale(.97); }
+      .btn-gold{ background:var(--gold); color:var(--gold-ink); }
+      .btn-gold:hover{ background:var(--gold-2); }
+      .btn-ghost{ border-color:var(--panel-line); color:var(--ink); background:transparent; }
+      .btn-ghost:hover{ border-color:var(--gold); color:var(--gold); }
+      .btn-sm{ padding:.5rem 1.1rem; font-size:.92rem; min-height:2.5rem; }
+      .burger{
+        display:none; width:44px; height:44px; border-radius:50%; flex:none;
+        border:1.5px solid var(--panel-line); background:transparent; color:var(--ink); cursor:pointer;
+        place-items:center;
+      }
+      .burger svg{ width:22px; height:22px; }
+      .mobile-menu{
+        display:none; flex-direction:column; padding:.4rem 1.25rem 1rem;
+        border-top:1px solid var(--panel-line);
+      }
+      .mobile-menu.open{ display:flex; }
+      .mobile-menu a{
+        font-family:var(--cond); font-size:1.15rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase;
+        text-decoration:none; color:var(--ink-soft); padding:.65rem 0; border-bottom:1px solid var(--panel-line);
+      }
+      .mobile-menu a:last-child{ border-bottom:0; color:var(--gold); }
+      @media (max-width:900px){
+        nav.main{ display:none; }
+        .burger{ display:grid; }
+        .head-actions{ margin-left:auto; }
+        .head-actions .btn{ display:none; }
+      }
+      @media (max-width:560px){
+        .hide-s{ display:none; }
+        .util{ padding:.42rem .9rem; gap:.7rem; }
+        .bar{ padding:.6rem .9rem; gap:.8rem; }
+        .brand{ gap:.55rem; }
+        .brand .mark{ width:40px; height:40px; }
+        .brand .mark svg{ width:21px; height:21px; }
+        .brand .name{ font-size:1.28rem; }
+        .brand .name em{ letter-spacing:.3em; font-size:.64rem; }
+        .head-actions{ gap:.45rem; }
+        .lang-toggle button{ padding:.3rem .58rem; }
+      }
+
+      /* ---------- Portada de la página ---------- */
+      .page-hero{ position:relative; padding:calc(var(--head-h) + 3.2rem) 0 3.4rem; overflow:hidden; }
+      .page-hero .bgimg{
+        position:absolute; inset:-12% 0; z-index:0;
+        background:url("../assets/img-64e630ac.jpg") center 38%/cover no-repeat;
+        opacity:.34; will-change:transform;
+      }
+      .page-hero .shade{
+        position:absolute; inset:0; z-index:1;
+        background:linear-gradient(180deg, var(--bg) 0%, transparent 30%, transparent 62%, var(--bg) 100%);
+      }
+      .page-hero .wrap{ position:relative; z-index:2; }
+      .crumbs{
+        font-family:var(--cond); font-size:.92rem; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-faint);
+        display:flex; gap:.6rem; align-items:center; margin-bottom:1.1rem;
+      }
+      .crumbs a{ text-decoration:none; }
+      .crumbs a:hover{ color:var(--gold); }
+      .crumbs .sep{ color:var(--gold); }
+      .crumbs b{ color:var(--gold); font-weight:600; }
+      h1{
+        font-family:var(--serif); font-weight:600; font-size:clamp(2.7rem, 6.5vw, 4.6rem);
+        line-height:1.02; margin:0 0 1rem; max-width:14ch;
+      }
+      h1 em{ font-style:italic; color:var(--gold); }
+      .lede{ font-size:1.16rem; color:var(--ink-soft); max-width:56ch; margin:0; }
+      .hero-chip{
+        display:inline-flex; align-items:center; gap:.5rem; margin-top:1.4rem;
+        border:1px solid var(--panel-line); border-radius:999px; padding:.42rem 1rem;
+        font-family:var(--cond); letter-spacing:.12em; text-transform:uppercase; font-size:.92rem;
+        background:var(--panel); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+      }
+      .hero-chip i{ width:8px; height:8px; border-radius:50%; background:var(--green); flex:none; }
+      .hero-chip.closed i{ background:var(--red); }
+
+      /* ---------- Reserva ---------- */
+      .content{ padding:2.8rem 0 4.4rem; }
+      .book-grid{ display:grid; grid-template-columns:1fr 1fr; gap:2.6rem; }
+      .book-step{ margin-bottom:1.9rem; }
+      .book-step .lbl{ display:flex; align-items:center; gap:.7rem; font-family:var(--cond); letter-spacing:.22em; text-transform:uppercase; font-size:.92rem; color:var(--ink-soft); margin-bottom:.8rem; }
+      .book-step .lbl b{ width:28px; height:28px; border-radius:50%; background:var(--gold); color:var(--gold-ink); display:grid; place-items:center; font-family:var(--serif); font-size:1rem; letter-spacing:0; }
+      .chips{ display:flex; flex-wrap:wrap; gap:.55rem; }
+      .chip{
+        border:1.5px solid var(--panel-line); background:transparent; color:var(--ink);
+        border-radius:999px; padding:.55rem 1.1rem; cursor:pointer; font-family:var(--sans);
+        font-size:.98rem; font-weight:500; min-height:2.9rem; transition:all .22s ease;
+      }
+      .chip small{ color:var(--ink-faint); font-weight:400; margin-left:.35rem; }
+      .chip:hover{ border-color:var(--gold); }
+      .chip.on{ background:var(--gold); border-color:var(--gold); color:var(--gold-ink); font-weight:700; }
+      .chip.on small{ color:rgba(26,20,8,.65); }
+      .chip:disabled{ opacity:.32; cursor:not-allowed; }
+      input[type="date"]{
+        background:var(--panel); border:1.5px solid var(--panel-line); color:var(--ink);
+        border-radius:999px; padding:.7rem 1.2rem; font-family:var(--sans); font-size:1rem; width:100%;
+        color-scheme:dark;
+      }
+      input[type="date"]:focus{ outline:2px solid var(--gold); outline-offset:1px; }
+      .summary{
+        border:1px solid var(--panel-line); border-radius:26px; padding:1.8rem; background:var(--panel);
+        position:sticky; top:calc(var(--head-h) + 16px);
+      }
+      .summary h3{ font-family:var(--serif); font-size:1.9rem; font-weight:600; margin:0 0 1.1rem; }
+      .sum-row{ display:flex; justify-content:space-between; gap:1rem; padding:.55rem 0; border-bottom:1px dashed var(--panel-line); }
+      .sum-row span{ color:var(--ink-faint); font-family:var(--cond); letter-spacing:.16em; text-transform:uppercase; font-size:.85rem; padding-top:.2rem; }
+      .sum-row b{ text-align:right; font-weight:600; }
+      .sum-total{ display:flex; justify-content:space-between; align-items:baseline; padding:1rem 0 .4rem; }
+      .sum-total span{ font-family:var(--cond); letter-spacing:.18em; text-transform:uppercase; }
+      .sum-total b{ font-family:var(--serif); font-size:2.2rem; color:var(--gold); }
+      .summary .btn{ width:100%; margin-top:1rem; font-family:var(--sans); letter-spacing:0; text-transform:none; font-size:1rem; }
+      .summary .hint{ color:var(--ink-faint); font-size:.9rem; text-align:center; margin:.8rem 0 0; }
+      .book-err{ color:var(--red); font-weight:600; min-height:1.4em; margin:.6rem 0 0; font-size:.95rem; }
+      @media (max-width:900px){
+        .book-grid{ grid-template-columns:1fr; }
+        .summary{ position:static; }
+      }
+
+      /* ---------- Pie ---------- */
+      footer{ border-top:1px solid var(--panel-line); padding:2.6rem 0 2.2rem; }
+      .foot-grid{ display:flex; flex-wrap:wrap; gap:2rem; justify-content:space-between; align-items:flex-start; }
+      .foot-brand{ font-family:var(--serif); font-weight:700; font-size:1.6rem; line-height:1; }
+      .foot-brand em{ display:block; font-family:var(--cond); font-style:normal; font-weight:500; font-size:.7rem; letter-spacing:.42em; text-transform:uppercase; color:var(--gold); margin-top:.35rem; }
+      footer p{ color:var(--ink-faint); max-width:38ch; margin:.8rem 0 0; font-size:.97rem; }
+      .foot-links{ display:flex; flex-direction:column; gap:.35rem; }
+      .foot-links a{ text-decoration:none; color:var(--ink-soft); padding:.35rem 0; font-family:var(--cond); letter-spacing:.16em; text-transform:uppercase; font-size:.95rem; }
+      .foot-links a:hover{ color:var(--gold); }
+      .foot-base{ margin-top:2.2rem; padding-top:1.2rem; border-top:1px solid var(--panel-line); display:flex; flex-wrap:wrap; gap:.6rem 1.6rem; color:var(--ink-faint); font-size:.9rem; }
+      .foot-base a{ color:var(--ink-soft); text-decoration:none; }
+
+      .wa-float{
+        position:fixed; right:1.1rem; bottom:calc(1.1rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        width:58px; height:58px; border-radius:50%; z-index:55;
+        background:#25d366; color:#fff; display:grid; place-items:center;
+        box-shadow:0 16px 34px rgba(0,0,0,.4); transition:transform .25s ease;
+      }
+      .wa-float:hover{ transform:translateY(-3px); }
+      .wa-float svg{ width:29px; height:29px; }
+
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        .status i{ animation:none; }
+        .page-hero .bgimg{ transform:none !important; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= BARRA FIJA ================= -->
+    <header class="site-head" id="siteHead">
+      <div class="util">
+        <span class="status" id="utilStatus"><i></i><span data-i18n="status.loading">…</span></span>
+        <span class="hide-s"><span class="dot-sep">◆</span>&nbsp; <span data-i18n="util.hours">Lun a Sáb 9–8 · Dom 10–3</span></span>
+        <span class="spacer"></span>
+        <span class="hide-s">1234 Main Street, Indianapolis, IN</span>
+        <a href="tel:+13175550148">(317) 555-0148</a>
+      </div>
+      <div class="bar">
+        <a class="brand" href="../" aria-label="Corte Fino Barbería">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.8 20 19M8.2 16.2 20 5"/></svg>
+          </span>
+          <span class="name">Corte Fino<em>Barbería · Est. 2016</em></span>
+        </a>
+        <nav class="main" aria-label="Principal">
+          <a href="../" data-i18n="nav.home">Inicio</a>
+          <a href="../servicios/" data-i18n="nav.services">Servicios</a>
+          <a href="../barberos/" data-i18n="nav.barbers">Barberos</a>
+          <a href="../galeria/" data-i18n="nav.gallery">Galería</a>
+          <a href="../blog/" data-i18n="nav.blog">Blog</a>
+          <a href="../contacto/" data-i18n="nav.visit">Visítanos</a>
+        </nav>
+        <div class="head-actions">
+          <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+            <button type="button" id="langEs" class="on">ES</button>
+            <button type="button" id="langEn">EN</button>
+          </div>
+          <a class="btn btn-gold btn-sm" href="./" aria-current="page" data-i18n="nav.book">Reservar cita</a>
+          <button class="burger" id="burger" type="button" aria-label="Menú" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-menu" id="mobileMenu" aria-label="Móvil">
+        <a href="../" data-i18n="nav.home">Inicio</a>
+        <a href="../servicios/" data-i18n="nav.services">Servicios</a>
+        <a href="../barberos/" data-i18n="nav.barbers">Barberos</a>
+        <a href="../galeria/" data-i18n="nav.gallery">Galería</a>
+        <a href="../blog/" data-i18n="nav.blog">Blog</a>
+        <a href="../contacto/" data-i18n="nav.visit">Visítanos</a>
+        <a href="./" data-i18n="nav.book">Reservar cita</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ================= PORTADA DE RESERVA ================= -->
+      <section class="page-hero">
+        <div class="bgimg" id="heroBg" aria-hidden="true"></div>
+        <div class="shade" aria-hidden="true"></div>
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Ruta">
+            <a href="../" data-i18n="nav.home">Inicio</a>
+            <span class="sep">◆</span>
+            <b data-i18n="nav.book">Reservar cita</b>
+          </nav>
+          <h1 data-i18n-html="book.title">Reserva <em>tu silla</em></h1>
+          <p class="lede" data-i18n="book.sub">Arma tu cita en cuatro pasos y confírmala por WhatsApp. Sin registros ni pagos por adelantado.</p>
+          <div class="hero-chip" id="heroChip"><i></i><span>…</span></div>
+        </div>
+      </section>
+
+      <!-- ================= RESERVA (flujo completo) ================= -->
+      <div class="wrap content">
+        <div class="book-grid">
+          <div>
+            <div class="book-step">
+              <div class="lbl"><b>1</b><span data-i18n="book.s1">Servicio</span></div>
+              <div class="chips" id="bkServices"></div>
+            </div>
+            <div class="book-step">
+              <div class="lbl"><b>2</b><span data-i18n="book.s2">Barbero</span></div>
+              <div class="chips" id="bkBarbers"></div>
+            </div>
+            <div class="book-step">
+              <div class="lbl"><b>3</b><span data-i18n="book.s3">Día</span></div>
+              <input type="date" id="bkDate" aria-label="Día de la cita" />
+            </div>
+            <div class="book-step">
+              <div class="lbl"><b>4</b><span data-i18n="book.s4">Hora</span></div>
+              <div class="chips" id="bkTimes"></div>
+              <p class="book-err" id="bkErr" role="alert"></p>
+            </div>
+          </div>
+          <aside class="summary">
+            <h3 data-i18n="book.sum">Tu cita</h3>
+            <div class="sum-row"><span data-i18n="book.f1">Servicio</span><b id="sumService">—</b></div>
+            <div class="sum-row"><span data-i18n="book.f2">Barbero</span><b id="sumBarber">—</b></div>
+            <div class="sum-row"><span data-i18n="book.f3">Día</span><b id="sumDate">—</b></div>
+            <div class="sum-row"><span data-i18n="book.f4">Hora</span><b id="sumTime">—</b></div>
+            <div class="sum-total"><span data-i18n="book.total">Total a pagar en el local</span><b id="sumPrice">$0</b></div>
+            <button class="btn btn-gold" id="bkGo" type="button">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+              <span data-i18n="book.go">Confirmar por WhatsApp</span>
+            </button>
+            <p class="hint" data-i18n="book.hint">Te abrimos WhatsApp con el mensaje listo. Solo dale enviar.</p>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= PIE ================= -->
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <div class="foot-brand">Corte Fino<em>Barbería · Est. 2016</em></div>
+            <p data-i18n="foot.about">Barbería clásica en Indianapolis. Cortes, fades y barba con toalla caliente, sin prisa y con cita o sin ella.</p>
+          </div>
+          <nav class="foot-links" aria-label="Pie">
+            <a href="../" data-i18n="nav.home">Inicio</a>
+            <a href="../servicios/" data-i18n="nav.services">Servicios</a>
+            <a href="../blog/" data-i18n="nav.blog">Blog</a>
+            <a href="../contacto/" data-i18n="nav.visit">Visítanos</a>
+          </nav>
+        </div>
+        <div class="foot-base">
+          <span>© 2026 Corte Fino Barbería.</span>
+          <span>1234 Main Street, Indianapolis, IN 46201</span>
+          <a href="tel:+13175550148">(317) 555-0148</a>
+        </div>
+      </div>
+    </footer>
+
+    <a class="wa-float" href="https://wa.me/13175550148?text=Hola%20Corte%20Fino%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.3.8-1.7 1.6-2.4 1.6-.6.1-1.4.2-4.7-1-4-1.6-6.5-5.6-6.7-5.9-.2-.3-1.6-2.1-1.6-4s.9-2.8 1.3-3.2c.3-.4.7-.5 1-.5h.7c.2 0 .5 0 .8.6l1 2.4c.1.2.1.4 0 .7l-.4.7-.5.5c-.2.2-.3.4-.1.7.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.4 1.1c.3.2.5.3.6.5 0 .1 0 .4-.3.9Z" transform="translate(0.5,0) scale(0.94)"/></svg>
+    </a>
+
+    <script>
+    (function(){
+      "use strict";
+      var $ = function(s, c){ return (c||document).querySelector(s); };
+      var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+      var LANG = "es";
+      var WA = "13175550148";
+
+      /* ============ HORARIO: 0=Dom … 6=Sáb · [abre, cierra] en horas ============ */
+      var HOURS = {0:[10,15],1:[9,20],2:[9,20],3:[9,20],4:[9,20],5:[9,20],6:[9,20]};
+      var DAYS = {
+        es:["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],
+        en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]
+      };
+
+      /* ============ TEXTOS DE INTERFAZ ============ */
+      var T = {
+        es:{
+          "status.loading":"Cargando horario…","util.hours":"Lun a Sáb 9–8 · Dom 10–3",
+          "nav.home":"Inicio","nav.services":"Servicios","nav.barbers":"Barberos","nav.gallery":"Galería","nav.blog":"Blog","nav.visit":"Visítanos","nav.book":"Reservar cita",
+          "book.title":"Reserva <em>tu silla</em>","book.sub":"Arma tu cita en cuatro pasos y confírmala por WhatsApp. Sin registros ni pagos por adelantado.",
+          "book.s1":"Servicio","book.s2":"Barbero","book.s3":"Día","book.s4":"Hora","book.sum":"Tu cita",
+          "book.f1":"Servicio","book.f2":"Barbero","book.f3":"Día","book.f4":"Hora","book.total":"Total a pagar en el local",
+          "book.go":"Confirmar por WhatsApp","book.hint":"Te abrimos WhatsApp con el mensaje listo. Solo dale enviar.",
+          "foot.about":"Barbería clásica en Indianapolis. Cortes, fades y barba con toalla caliente, sin prisa y con cita o sin ella.",
+          "open.now":"Abierto ahora","closed.now":"Cerrado ahora","closes.at":"cierra","opens.at":"abre",
+          "today":"hoy","tomorrow":"mañana","any.barber":"El primero disponible","mins":"min",
+          "book.err":"Elige servicio, barbero, día y hora para continuar.",
+          "book.pickDay":"Primero elige el día",
+          "doc.title":"Reservar cita — Corte Fino Barbería · Indianapolis"
+        },
+        en:{
+          "status.loading":"Loading hours…","util.hours":"Mon–Sat 9–8 · Sun 10–3",
+          "nav.home":"Home","nav.services":"Services","nav.barbers":"Barbers","nav.gallery":"Gallery","nav.blog":"Blog","nav.visit":"Visit us","nav.book":"Book a chair",
+          "book.title":"Book <em>your chair</em>","book.sub":"Build your appointment in four steps and confirm on WhatsApp. No sign-ups, no prepayment.",
+          "book.s1":"Service","book.s2":"Barber","book.s3":"Day","book.s4":"Time","book.sum":"Your appointment",
+          "book.f1":"Service","book.f2":"Barber","book.f3":"Day","book.f4":"Time","book.total":"Total, pay at the shop",
+          "book.go":"Confirm on WhatsApp","book.hint":"We'll open WhatsApp with the message ready. Just hit send.",
+          "foot.about":"Classic barbershop in Indianapolis. Cuts, fades and hot-towel beard work, unhurried — by appointment or walk-in.",
+          "open.now":"Open now","closed.now":"Closed now","closes.at":"closes","opens.at":"opens",
+          "today":"today","tomorrow":"tomorrow","any.barber":"First available","mins":"min",
+          "book.err":"Pick a service, barber, day and time to continue.",
+          "book.pickDay":"Pick a day first",
+          "doc.title":"Book a chair — Corte Fino Barbería · Indianapolis"
+        }
+      };
+      function t(k){ return (T[LANG] && T[LANG][k]) || T.es[k] || k; }
+
+      /* ============ DATOS (los mismos de la portada) ============ */
+      var SERVICES = [
+        { id:"clasico", price:30, mins:45, name:{es:"Corte clásico", en:"Classic cut"} },
+        { id:"fade", price:35, mins:50, name:{es:"Fade / degradado", en:"Fade"} },
+        { id:"completo", price:50, mins:75, name:{es:"Corte + barba", en:"Cut + beard"} },
+        { id:"afeitado", price:30, mins:40, name:{es:"Afeitado clásico", en:"Classic shave"} },
+        { id:"ninos", price:25, mins:40, name:{es:"Corte para niños", en:"Kids' cut"} },
+        { id:"diseno", price:15, mins:20, name:{es:"Diseño y líneas", en:"Designs & lines"} }
+      ];
+      var BARBERS = [
+        { id:"marco", name:"Marco Reyes" },
+        { id:"andres", name:"Andrés Molina" },
+        { id:"luis", name:"Luis Fernando Paz" }
+      ];
+
+      /* ============ FORMATO DE HORA ============ */
+      function fmtHour(h){
+        if(LANG === "es"){
+          var hh = h % 12; if(hh === 0) hh = 12;
+          return hh + ":00 " + (h < 12 || h === 24 ? "a. m." : "p. m.");
+        }
+        var h2 = h % 12; if(h2 === 0) h2 = 12;
+        return h2 + ":00 " + (h < 12 || h === 24 ? "AM" : "PM");
+      }
+      function fmtHourShort(h){
+        if(LANG === "es"){ var hh = h % 12; if(hh===0) hh=12; return hh + " " + (h<12 ? "a. m." : "p. m."); }
+        var h2 = h % 12; if(h2===0) h2=12; return h2 + " " + (h<12 ? "AM" : "PM");
+      }
+
+      /* ============ ESTADO ABIERTO / CERRADO (hora de Indianápolis) ============ */
+      function indyNow(){
+        try{
+          var parts = new Intl.DateTimeFormat("en-US",{ timeZone:"America/Indianapolis", weekday:"short", hour:"2-digit", minute:"2-digit", hour12:false }).formatToParts(new Date());
+          var map = {}; parts.forEach(function(p){ map[p.type] = p.value; });
+          var wd = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[map.weekday];
+          var hr = parseInt(map.hour,10) % 24;
+          return { day: wd, hour: hr, min: parseInt(map.minute,10) };
+        }catch(e){
+          var d = new Date(); return { day:d.getDay(), hour:d.getHours(), min:d.getMinutes() };
+        }
+      }
+      function statusInfo(){
+        var n = indyNow(), h = HOURS[n.day], cur = n.hour + n.min/60;
+        if(cur >= h[0] && cur < h[1]) return { open:true, text: t("open.now") + " · " + t("closes.at") + " " + fmtHourShort(h[1]) };
+        for(var i=0;i<8;i++){
+          var d = (n.day + i) % 7, hh = HOURS[d];
+          if(i===0 && cur >= hh[0]) continue;
+          var when = i===0 ? t("today") : (i===1 ? t("tomorrow") : DAYS[LANG][d]);
+          return { open:false, text: t("closed.now") + " · " + t("opens.at") + " " + when + " " + fmtHourShort(hh[0]) };
+        }
+        return { open:false, text:t("closed.now") };
+      }
+      function renderStatus(){
+        var s = statusInfo();
+        var u = $("#utilStatus");
+        u.classList.toggle("closed", !s.open);
+        u.querySelector("span").textContent = s.text;
+        var chip = $("#heroChip");
+        chip.classList.toggle("closed", !s.open);
+        chip.querySelector("span").textContent = s.text + " — 1234 Main Street, Indianapolis";
+      }
+
+      /* ============ RESERVA ============ */
+      var bk = { service:null, barber:"any", date:null, time:null };
+      function indyDateStr(){
+        try{
+          var p = new Intl.DateTimeFormat("en-CA",{ timeZone:"America/Indianapolis", year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date());
+          return p;
+        }catch(e){
+          var d = new Date();
+          return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+        }
+      }
+      function renderBookingChips(){
+        $("#bkServices").innerHTML = SERVICES.map(function(s){
+          return '<button class="chip" type="button" data-bs="' + s.id + '">' + s.name[LANG] + '<small>$' + s.price + '</small></button>';
+        }).join("");
+        var opts = [{ id:"any", name:t("any.barber") }].concat(BARBERS.map(function(b){ return { id:b.id, name:b.name }; }));
+        $("#bkBarbers").innerHTML = opts.map(function(o){
+          return '<button class="chip" type="button" data-bb="' + o.id + '">' + o.name + '</button>';
+        }).join("");
+        $$("#bkServices .chip").forEach(function(c){
+          c.addEventListener("click", function(){ bk.service = c.getAttribute("data-bs"); syncBooking(); });
+        });
+        $$("#bkBarbers .chip").forEach(function(c){
+          c.addEventListener("click", function(){ bk.barber = c.getAttribute("data-bb"); syncBooking(); });
+        });
+      }
+      function renderTimes(){
+        var box = $("#bkTimes");
+        if(!bk.date){ box.innerHTML = '<span style="color:var(--ink-faint)">' + t("book.pickDay") + '</span>'; return; }
+        var parts = bk.date.split("-");
+        var d = new Date(parseInt(parts[0],10), parseInt(parts[1],10)-1, parseInt(parts[2],10));
+        var h = HOURS[d.getDay()];
+        var slots = [];
+        for(var hr = h[0]; hr <= h[1]-1; hr++) slots.push(hr);
+        box.innerHTML = slots.map(function(hr){
+          return '<button class="chip" type="button" data-bt="' + hr + '">' + fmtHour(hr) + '</button>';
+        }).join("");
+        $$("#bkTimes .chip").forEach(function(c){
+          c.addEventListener("click", function(){ bk.time = parseInt(c.getAttribute("data-bt"),10); syncBooking(); });
+        });
+      }
+      function syncBooking(){
+        $$("#bkServices .chip").forEach(function(c){ c.classList.toggle("on", c.getAttribute("data-bs")===bk.service); });
+        $$("#bkBarbers .chip").forEach(function(c){ c.classList.toggle("on", c.getAttribute("data-bb")===bk.barber); });
+        $$("#bkTimes .chip").forEach(function(c){ c.classList.toggle("on", parseInt(c.getAttribute("data-bt"),10)===bk.time); });
+        var s = SERVICES.filter(function(x){ return x.id===bk.service; })[0];
+        var b = BARBERS.filter(function(x){ return x.id===bk.barber; })[0];
+        $("#sumService").textContent = s ? s.name[LANG] + " · " + s.mins + " " + t("mins") : "—";
+        $("#sumBarber").textContent = b ? b.name : (bk.barber==="any" ? t("any.barber") : "—");
+        if(bk.date){
+          var parts = bk.date.split("-");
+          var d = new Date(parseInt(parts[0],10), parseInt(parts[1],10)-1, parseInt(parts[2],10));
+          $("#sumDate").textContent = DAYS[LANG][d.getDay()] + " " + d.getDate();
+        } else $("#sumDate").textContent = "—";
+        $("#sumTime").textContent = (bk.time!==null && bk.time!==undefined) ? fmtHour(bk.time) : "—";
+        $("#sumPrice").textContent = "$" + (s ? s.price : 0);
+        $("#bkErr").textContent = "";
+      }
+      $("#bkDate").addEventListener("change", function(){
+        bk.date = this.value || null; bk.time = null; renderTimes(); syncBooking();
+      });
+      $("#bkGo").addEventListener("click", function(){
+        if(!bk.service || !bk.date || bk.time===null || bk.time===undefined){
+          $("#bkErr").textContent = t("book.err"); return;
+        }
+        var s = SERVICES.filter(function(x){ return x.id===bk.service; })[0];
+        var b = BARBERS.filter(function(x){ return x.id===bk.barber; })[0];
+        var parts = bk.date.split("-");
+        var d = new Date(parseInt(parts[0],10), parseInt(parts[1],10)-1, parseInt(parts[2],10));
+        var when = DAYS[LANG][d.getDay()] + " " + d.getDate() + ", " + fmtHour(bk.time);
+        var msg = LANG==="es"
+          ? "Hola Corte Fino, quiero reservar:\n• Servicio: " + s.name.es + " ($" + s.price + ")\n• Barbero: " + (b ? b.name : "El primero disponible") + "\n• Día y hora: " + when + "\n¡Gracias!"
+          : "Hi Corte Fino, I'd like to book:\n• Service: " + s.name.en + " ($" + s.price + ")\n• Barber: " + (b ? b.name : "First available") + "\n• Day & time: " + when + "\nThanks!";
+        window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank");
+      });
+
+      /* ============ IDIOMA ============ */
+      function applyLang(){
+        document.documentElement.lang = LANG;
+        document.documentElement.setAttribute("data-lang", LANG);
+        document.title = t("doc.title");
+        $$("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+        $$("[data-i18n-html]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+        $("#langEs").classList.toggle("on", LANG==="es");
+        $("#langEn").classList.toggle("on", LANG==="en");
+        renderBookingChips(); renderTimes(); syncBooking(); renderStatus();
+      }
+      $("#langEs").addEventListener("click", function(){ if(LANG!=="es"){ LANG="es"; applyLang(); } });
+      $("#langEn").addEventListener("click", function(){ if(LANG!=="en"){ LANG="en"; applyLang(); } });
+
+      /* ============ BARRA FIJA / MENÚ / PARALLAX ============ */
+      var head = $("#siteHead");
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.addEventListener("scroll", function(){
+        head.classList.toggle("scrolled", window.scrollY > 8);
+        if(!reduced){
+          var bg = $("#heroBg");
+          if(bg && window.scrollY < 700) bg.style.transform = "translateY(" + (window.scrollY * 0.18) + "px)";
+        }
+      }, { passive:true });
+
+      var burger = $("#burger"), mMenu = $("#mobileMenu");
+      burger.addEventListener("click", function(){
+        var open = mMenu.classList.toggle("open");
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      $$("#mobileMenu a").forEach(function(a){ a.addEventListener("click", function(){ mMenu.classList.remove("open"); }); });
+
+      /* ============ INICIO (con preselección por ?b= y ?s=) ============ */
+      var params = new URLSearchParams(window.location.search);
+      var pb = params.get("b");
+      if(pb && BARBERS.some(function(x){ return x.id===pb; })) bk.barber = pb;
+      var ps = params.get("s");
+      if(ps && SERVICES.some(function(x){ return x.id===ps; })) bk.service = ps;
+      var dateInput = $("#bkDate");
+      dateInput.min = indyDateStr();
+      dateInput.value = indyDateStr();
+      bk.date = dateInput.value;
+      applyLang();
+      setInterval(renderStatus, 60000);
+    })();
+    </script>
+  </body>
+</html>

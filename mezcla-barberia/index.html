@@ -440,6 +440,76 @@ body [data-anim-type]:not(.animated) {
    .pix-logo-text spans and no theme CSS distinguishes them, so both render.
    Show only the first. */
 .navbar-brand .pix-logo-text + .pix-logo-text { display: none !important; }
+/* WPBakery hides .vc_hidden elements (opacity:0 in js_composer.min.css) until
+   its JS removes the class on scroll into view; that JS never fires here, so
+   force the sections visible. */
+body .vc_hidden { opacity: 1 !important; }
+</style>
+<style id="mezcla-vc-custom-recovery">
+/* === vc_custom recovery (static sample) ===
+   WPBakery per-element design rules (backgrounds, padding, colors) copied
+   from the origin demos the sections were taken from; the stitched page
+   shipped without the generated shortcodes CSS that defines them. */
+.vc_custom_1589595508057{padding-top: 20px !important;padding-bottom: 20px !important;}
+.vc_custom_1590548147650{padding-bottom: 10px !important;}
+.vc_custom_1590551193189{padding-right: 30px !important;padding-left: 30px !important;}
+.vc_custom_1590551202801{padding-top: 20px !important;}
+.vc_custom_1590803546597{padding-top: 80px !important;padding-bottom: 80px !important;background-color: #ffffff !important;}
+.vc_custom_1591144431307{padding-top: 20px !important;padding-right: 20px !important;padding-bottom: 20px !important;padding-left: 20px !important;background-color: #ffffff !important;}
+.vc_custom_1591146780364{padding-right: 5px !important;padding-left: 5px !important;}
+.vc_custom_1591146786424{padding-right: 5px !important;padding-left: 5px !important;}
+.vc_custom_1591146793980{padding-right: 5px !important;padding-left: 5px !important;}
+.vc_custom_1591149032271{padding-top: 60px !important;padding-bottom: 60px !important;background-color: #f8f9fa !important;}
+.vc_custom_1591748000331{padding-bottom: 20px !important;}
+.vc_custom_1591748982023{padding-top: 160px !important;}
+.vc_custom_1591749115794{padding-bottom: 10px !important;}
+.vc_custom_1591749455065{padding-top: 60px !important;padding-bottom: 60px !important;}
+.vc_custom_1591757124339{padding-bottom: 10px !important;}
+.vc_custom_1591757133967{padding-top: 40px !important;border-radius: 10px !important;}
+.vc_custom_1591759022831{padding-top: 20px !important;padding-bottom: 20px !important;}
+.vc_custom_1591759033632{padding-top: 20px !important;padding-bottom: 20px !important;}
+.vc_custom_1591759043801{padding-top: 20px !important;padding-bottom: 20px !important;}
+.vc_custom_1591877662701{padding-top: 20px !important;}
+.vc_custom_1592312190141{padding-top: 80px !important;padding-bottom: 80px !important;background-color: #f8f9fa !important;}
+.vc_custom_1592322380597{border-radius: 10px !important;}
+.vc_custom_1592323055270{padding-top: 20px !important;padding-bottom: 20px !important;}
+.vc_custom_1592344693532{padding-top: 7px !important;padding-right: 12px !important;padding-bottom: 7px !important;padding-left: 12px !important;}
+.vc_custom_1592344709957{padding-top: 20px !important;}
+.vc_custom_1592391793297{padding-bottom: 20px !important;}
+.vc_custom_1592391976061{padding-top: 20px !important;}
+.vc_custom_1592392020264{padding-bottom: 40px !important;}
+.vc_custom_1592408017024{padding-bottom: 20px !important;}
+.vc_custom_1592408107790{padding-bottom: 20px !important;}
+.vc_custom_1592408223455{padding-bottom: 20px !important;}
+.vc_custom_1592408262213{padding-bottom: 20px !important;}
+.vc_custom_1592408768107{padding-top: 30px !important;padding-bottom: 10px !important;}
+.vc_custom_1592408793940{padding-top: 80px !important;}
+.vc_custom_1592409027699{padding-top: 20px !important;padding-right: 20px !important;padding-bottom: 20px !important;padding-left: 20px !important;background-color: #ffffff !important;border-radius: 10px !important;}
+.vc_custom_1592409035101{padding-top: 20px !important;padding-right: 20px !important;padding-bottom: 20px !important;padding-left: 20px !important;background-color: #ffffff !important;border-radius: 10px !important;}
+.vc_custom_1592409050206{padding-top: 30px !important;padding-bottom: 10px !important;}
+.vc_custom_1592409079157{padding-bottom: 20px !important;}
+.vc_custom_1592409101976{padding-bottom: 20px !important;}
+.vc_custom_1592409160828{padding-bottom: 20px !important;}
+.vc_custom_1592409422444{padding-top: 20px !important;padding-right: 20px !important;padding-bottom: 20px !important;padding-left: 20px !important;background-color: #ffffff !important;border-radius: 10px !important;}
+.vc_custom_1592409438861{padding-top: 30px !important;padding-bottom: 10px !important;}
+.vc_custom_1592409469889{padding-bottom: 20px !important;}
+.vc_custom_1592409588622{padding-top: 80px !important;padding-bottom: 80px !important;background-color: #f8f9fa !important;}
+.vc_custom_1592409725607{padding-bottom: 20px !important;}
+.vc_custom_1595175747373{margin-bottom: 20px !important;padding-top: 40px !important;padding-bottom: 40px !important;}
+.vc_custom_1595175753353{margin-bottom: 20px !important;padding-top: 40px !important;padding-bottom: 40px !important;}
+.vc_custom_1596178924539{padding-top: 40px !important;padding-bottom: 40px !important;}
+.vc_custom_1596178938088{padding-top: 40px !important;padding-bottom: 40px !important;}
+.vc_custom_1596178950004{padding-top: 40px !important;padding-bottom: 40px !important;}
+
+/* === Static map substitute (no Google API key in this sample) ===
+   The PixFort Google Map cannot render in this static page (empty API key),
+   so the map area shows a real static map image of downtown Indianapolis. */
+body .pix-google-map .google-container {
+  background-image: url("assets/mapa-contact.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
 </style>
 </head><body class="home wp-singular page-template-default page page-id-4 wp-theme-essentials theme-essentials  bg-white  pix-is-sticky-footer   site-render-default woocommerce-no-js woocommerce-active wpb-js-composer js-comp-ver-9.2 vc_responsive elementor-default elementor-kit-3663" style=""><div class="pix-page-loading-bg"></div><div class="pix-loading-circ-path"></div><div id="page" class="site"><header data-area="header" id="masthead" class="pixfort-header-area pixfort-area-content pix-header is-sticky pix-header-desktop d-block pix-header-normal pix-header-container-area" data-width="default" data-scroll-width="">
 				<div class="container">
@@ -2650,6 +2720,6 @@ var wc_cart_fragments_params = {"ajax_url":"/beauty/wp-admin/admin-ajax.php","wc
 </script><script type='application/javascript' src='wp-content/plugins/woocommerce/assets/js/frontend/cart-fragments.min.js'></script><script type='application/javascript' ></script>
 <script>
 /* Visibility repair: apply the revealed state PixFort's scroll JS would have set. */
-(function(){document.querySelectorAll('.animate-in, .group-animate-in, [data-anim-type]').forEach(function(el){el.classList.add('pix-animate','animated');el.classList.remove('animate-in','group-animate-in');});})();
+(function(){document.querySelectorAll('.animate-in, .group-animate-in, [data-anim-type]').forEach(function(el){el.classList.add('pix-animate','animated');el.classList.remove('animate-in','group-animate-in');});document.querySelectorAll('.vc_hidden').forEach(function(el){el.classList.remove('vc_hidden');});})();
 </script>
 </body></html>

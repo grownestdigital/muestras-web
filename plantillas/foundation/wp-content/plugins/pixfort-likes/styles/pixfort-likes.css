@@ -1,0 +1,24 @@
+.pixfort-likes {
+	border: 0 !important;
+	display: inline-block;
+	text-decoration: none;
+	padding: 0px;
+}
+.pixfort-likes:hover,
+.pixfort-likes.active {
+	border: 0 !important;
+	text-decoration: none;
+	color: #ff0061;
+}
+.pixfort-likes-liked, .pixfort-likes-liked * {
+	color: #ff0061;
+}
+.pixfort-likes-count {
+	line-height: 1;
+}
+.pix-invert-likes-color .text-body-default {
+	color: var(--pix-gray-1, rgba(255, 255, 255, 0.8) ) !important;
+}
+.pixfort-likes-icon svg {
+	min-height: 1lh;
+}
